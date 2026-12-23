@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LieviCalc - Calcolatore Pizza, Teglia, Focaccia e Pane</title>
+
+    <!-- PWA Meta Tags -->
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#d97706">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="LieviCalc">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%23d97706'/%3E%3Ctext x='50%25' y='54%25' font-size='108' text-anchor='middle' dominant-baseline='middle'%3E%F0%9F%8D%95%3C/text%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%23d97706'/%3E%3Ctext x='50%25' y='54%25' font-size='108' text-anchor='middle' dominant-baseline='middle'%3E%F0%9F%8D%95%3C/text%3E%3C/svg%3E">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Google Font Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="min-h-screen pb-16 overflow-x-hidden">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between">
+            <div class="flex items-center space-x-2.5">
+                <div class="w-10 h-10 rounded-xl bg-amber-600 text-white flex items-center justify-center shadow-sm">
+                    <i class="ph-fill ph-pizza text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg font-extrabold tracking-tight text-slate-900 leading-none">LieviCalc</h1>
+                    <p class="text-[11px] font-medium text-slate-500 mt-0.5">Pizza, Teglia, Focaccia & Pane</p>
+                </div>
+            </div>
+            <button onclick="saveCurrentToLog()" class="flex items-center space-x-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-3.5 py-2.5 rounded-xl transition shadow-sm active:scale-95">
+                <i class="ph-bold ph-bookmark-simple text-sm"></i>
+                <span class="hidden sm:inline">Salva nel Diario</span>
+                <span class="sm:hidden">Salva</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-5xl mx-auto px-4 pt-5 space-y-6">
+
+        <!-- Grid Layout -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Left Column: Inputs -->
+            <div class="lg:col-span-7 space-y-6">
+                <!-- Mode Switcher (Pizza / Teglia / Focaccia / Pane) -->
+                <div class="bg-white rounded-2xl p-1.5 shadow-sm border border-slate-200 grid grid-cols-2 sm:grid-cols-4 gap-1">
+                    <button id="btnModePizza" onclick="setMode('pizza')" class="py-2.5 px-2 sm:px-3 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center space-x-1.5 transition bg-amber-600 text-white shadow-sm">
+                        <i class="ph-fill ph-pizza text-base sm:text-lg"></i>
+                        <span>Pizza</span>
+                    </button>
+                    <button id="btnModeTeglia" onclick="setMode('teglia')" class="py-2.5 px-2 sm:px-3 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center space-x-1.5 transition text-slate-600 hover:bg-slate-50">
+                        <i class="ph-fill ph-rectangle text-base sm:text-lg"></i>
+                        <span>In Teglia</span>
+                    </button>
+                    <button id="btnModeFocaccia" onclick="setMode('focaccia')" class="py-2.5 px-2 sm:px-3 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center space-x-1.5 transition text-slate-600 hover:bg-slate-50">
+                        <i class="ph-fill ph-squares-four text-base sm:text-lg"></i>
+                        <span>Focaccia</span>
+                    </button>
+                    <button id="btnModePane" onclick="setMode('pane')" class="py-2.5 px-2 sm:px-3 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center space-x-1.5 transition text-slate-600 hover:bg-slate-50">
+                        <i class="ph-fill ph-bread text-base sm:text-lg"></i>
+                        <span>Pane</span>
+                    </button>
+                </div>
+
+                <!-- 1. Pezzatura -->
+                <section class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 space-y-4">
+                    <div class="flex items-center space-x-2">
+                        <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-700 text-xs font-bold flex items-center justify-center">1</span>
+                        <h2 class="text-sm font-bold text-slate-800">Pezzatura e Quantità</h2>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                        <div>
+                            <label id="lblCount" for="inputCount" class="block text-xs font-semibold text-slate-600 mb-1.5">Numero Panetti</label>
+                            <input type="number" id="inputCount" value="6" min="1" max="50" oninput="calculate()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        </div>
+                        <div>
+                            <label id="lblWeight" for="inputWeight" class="block text-xs font-semibold text-slate-600 mb-1.5">Peso Panetto (g)</label>
+                            <input type="number" id="inputWeight" value="250" min="50" max="3000" step="10" oninput="calculate()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. Mix di Farine -->
+                <section class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-2">
+                            <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-700 text-xs font-bold flex items-center justify-center">2</span>
+                            <h2 class="text-sm font-bold text-slate-800">Mix di Farine</h2>
+                        </div>
+                        <button onclick="addFlourRow()" class="text-xs font-semibold text-amber-700 hover:text-amber-800 bg-amber-50 hover:bg-amber-100 px-3 py-1.5 rounded-lg flex items-center space-x-1 transition">
+                            <i class="ph-bold ph-plus"></i>
+                            <span>Aggiungi Farina</span>
+                        </button>
+                    </div>
+
+                    <div id="flourList" class="space-y-2.5">
+                        <!-- Dynamic flour rows inserted by JS -->
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs">
+                        <div id="flourPctStatus" class="font-semibold text-emerald-600 flex items-center space-x-1">
+                            <i class="ph-fill ph-check-circle"></i>
+                            <span>Totale: 100%</span>
+                        </div>
+                        <div class="flex items-center space-x-3 text-slate-600 font-medium">
+                            <span>W medio: <strong id="avgW" class="text-slate-900">270</strong></span>
+                            <span>Assorb. stimato: <strong id="avgAbs" class="text-slate-900">65%</strong></span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. Idratazione, Sale e Olio -->
+                <section class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 space-y-4">
+                    <div class="flex items-center space-x-2">
+                        <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-700 text-xs font-bold flex items-center justify-center">3</span>
+                        <h2 class="text-sm font-bold text-slate-800">Idratazione, Sale & Olio</h2>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2.5 sm:gap-3 items-end">
+                        <div>
+                            <label for="inputHydration" class="block text-[11px] sm:text-xs font-semibold text-slate-600 mb-1.5 truncate">Idratazione (%)</label>
+                            <input type="number" id="inputHydration" value="66" min="45" max="100" step="1" oninput="calculate()" class="w-full px-2.5 sm:px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        </div>
+                        <div>
+                            <label for="inputSalt" class="block text-[11px] sm:text-xs font-semibold text-slate-600 mb-1.5 truncate">Sale (%)</label>
+                            <input type="number" id="inputSalt" value="2.5" min="0" max="5" step="0.1" oninput="calculate()" class="w-full px-2.5 sm:px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        </div>
+                        <div>
+                            <label for="inputOil" class="block text-[11px] sm:text-xs font-semibold text-slate-600 mb-1.5 truncate">Olio EVO (%)</label>
+                            <input type="number" id="inputOil" value="0" min="0" max="15" step="0.5" oninput="calculate()" class="w-full px-2.5 sm:px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. Lievito e Pianificazione Oraria -->
+                <section class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 space-y-4">
+                    <div class="flex items-center space-x-2">
+                        <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-700 text-xs font-bold flex items-center justify-center">4</span>
+                        <h2 class="text-sm font-bold text-slate-800">Lievito & Tempi di Lievitazione</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="selectYeastType" class="block text-xs font-semibold text-slate-600 mb-1.5">Tipo di Lievito</label>
+                            <select id="selectYeastType" onchange="onYeastTypeChange()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                <option value="madre">Lievito Madre (Naturale)</option>
+                                <option value="fresco">Lievito di Birra Fresco (cubetto)</option>
+                                <option value="secco">Lievito di Birra Secco (bustina)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="inputTemp" class="block text-xs font-semibold text-slate-600 mb-1.5">Temp. Ambiente (°C)</label>
+                            <input type="number" id="inputTemp" value="22" min="4" max="35" step="1" oninput="calculate()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        </div>
+                    </div>
+
+                    <!-- Options specific to Lievito Madre -->
+                    <div id="madreOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 pt-2 border-t border-slate-100">
+                        <div>
+                            <label for="inputYeastPct" class="block text-xs font-semibold text-slate-600 mb-1.5">Dose Lievito Madre (%)</label>
+                            <input type="number" id="inputYeastPct" value="20" min="5" max="40" step="1" oninput="calculate()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        </div>
+                        <div>
+                            <label for="inputYeastHydr" class="block text-xs font-semibold text-slate-600 mb-1.5">Idratazione LM (%)</label>
+                            <select id="inputYeastHydr" onchange="calculate()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                <option value="100" selected>100% (Li.Co.Li.)</option>
+                                <option value="75">75% (Semiliquido)</option>
+                                <option value="50">50% (Pasta Madre Solida)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Time Planner -->
+                    <div class="pt-3 border-t border-slate-100 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold text-slate-600">Pianificazione oraria (inizio → cottura)</span>
+                            <span id="totalHoursBadge" class="text-xs font-bold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-200">9 ore</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label for="inputStartTime" class="block text-[11px] font-medium text-slate-500 mb-1">Ora Inizio</label>
+                                <input type="time" id="inputStartTime" value="10:00" oninput="calculate()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500">
+                            </div>
+                            <div>
+                                <label for="inputEndTime" class="block text-[11px] font-medium text-slate-500 mb-1">Ora Fine</label>
+                                <input type="time" id="inputEndTime" value="19:00" oninput="calculate()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500">
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Column: Results Card -->
+            <div class="lg:col-span-5">
+                <div class="bg-slate-900 text-white rounded-3xl p-5 sm:p-6 shadow-lg sticky top-20 space-y-5">
+                    <div>
+                        <p class="text-[11px] uppercase tracking-wider font-bold text-amber-400">Ricetta Calcolata</p>
+                        <h2 id="resSubtitle" class="text-xs sm:text-sm text-slate-300 mt-1 font-medium">Impasto netto per 6 panetti da 250g</h2>
+                    </div>
+
+                    <!-- Ingredients List -->
+                    <div id="resIngredients" class="space-y-2.5 text-sm">
+                        <!-- Populated by JS -->
+                    </div>
+
+                    <!-- Extra Detail Box -->
+                    <div id="resDetailBox" class="bg-slate-800/80 border border-slate-700 rounded-2xl p-3.5 text-xs text-slate-300 leading-relaxed">
+                        <!-- Populated by JS -->
+                    </div>
+
+                    <button onclick="copyRecipe()" class="w-full py-2.5 px-4 bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold rounded-xl flex items-center justify-center space-x-2 transition active:scale-95">
+                        <i class="ph-bold ph-copy text-sm"></i>
+                        <span>Copia Ricetta</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Guide Section: Procedimento & Cottura -->
+        <section class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-100 pb-4">
+                <div>
+                    <div class="flex items-center space-x-2">
+                        <h2 id="guideTitle" class="text-base sm:text-lg font-extrabold text-slate-900">Guida: Procedimento & Cottura Pizza</h2>
+                        <span id="guideBadge" class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">Pizza</span>
+                    </div>
+                    <p id="guideSubtitle" class="text-xs text-slate-500 mt-1">Consigli pratici su impasto, maturazione e cottura.</p>
+                </div>
+
+                <!-- Bread specific selectors -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <select id="breadCookingSelect" onchange="renderGuide()" class="hidden px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-slate-50 text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        <option value="pietra">Cottura: Pietra Refrattaria</option>
+                        <option value="pentola">Cottura: Pentola in Ghisa</option>
+                    </select>
+                    <select id="ovenDoorSelect" onchange="renderGuide()" class="hidden px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-slate-50 text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        <option value="chiuso">Sportello: Chiuso (forno con blocco)</option>
+                        <option value="socchiuso">Sportello: Socchiuso a spiffero</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="guideContent" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- Saved Logs (Diario di Bordo) -->
+        <section class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <i class="ph-fill ph-book-open text-amber-600 text-xl"></i>
+                    <h2 class="text-base font-bold text-slate-900">Diario di Bordo</h2>
+                </div>
+                <button onclick="clearLogs()" class="text-xs font-semibold text-slate-400 hover:text-rose-600 transition">Svuota diario</button>
+            </div>
+            <div id="logContainer" class="space-y-2.5 text-xs text-slate-500">
+                Nessuna ricetta salvata. Clicca su "Salva nel Diario" per tenere traccia dei tuoi impasti.
+            </div>
+        </section>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-50 flex items-center space-x-2">
+        <i class="ph-fill ph-check-circle text-emerald-400 text-base"></i>
+        <span id="toastMsg">Messaggio</span>
+    </div>
+
+    <script>
+        // Database Farine (Molino Spadoni + Classiche)
+        const FLOUR_DB = [
+            // Farine Classiche
+            { id: 'c_00_debole', name: '00 Debole (Generica)', cat: 'Classiche', w: 180, abs: 56 },
+            { id: 'c_00_media', name: '00 Media Forza (Pizza/Pane)', cat: 'Classiche', w: 260, abs: 63 },
+            { id: 'c_0', name: 'Tipo 0', cat: 'Classiche', w: 280, abs: 65 },
+            { id: 'c_1', name: 'Tipo 1', cat: 'Classiche', w: 270, abs: 66 },
+            { id: 'c_2', name: 'Tipo 2 (Semi-integrale)', cat: 'Classiche', w: 250, abs: 68 },
+            { id: 'c_int', name: 'Integrale', cat: 'Classiche', w: 240, abs: 72 },
+            { id: 'c_semola', name: 'Semola Rimacinata di Grano Duro', cat: 'Classiche', w: 220, abs: 64 },
+            { id: 'c_manitoba', name: 'Manitoba (Forte)', cat: 'Classiche', w: 360, abs: 70 },
+            // Caputo
+            { id: 'cap_nuvola', name: 'Caputo Nuvola (Tipo 0)', cat: 'Caputo', w: 270, abs: 66 },
+            { id: 'cap_pizzeria', name: 'Caputo Pizzeria (Blu)', cat: 'Caputo', w: 270, abs: 63 },
+            { id: 'cap_cuoco', name: 'Caputo Cuoco (Rossa)', cat: 'Caputo', w: 310, abs: 68 },
+            // Molino Spadoni
+            { id: 'sp_pane_nero', name: 'Spadoni - Pane Nero / 7 Cereali', cat: 'Molino Spadoni', w: 260, abs: 68 },
+            { id: 'sp_rustica_1', name: 'Spadoni - Farina Rustica Tipo 1', cat: 'Molino Spadoni', w: 270, abs: 67 },
+            { id: 'sp_integrale', name: 'Spadoni - Gran Mugnaio Integrale', cat: 'Molino Spadoni', w: 240, abs: 73 },
+            { id: 'sp_manitoba', name: 'Spadoni - Manitoba d’America', cat: 'Molino Spadoni', w: 350, abs: 70 },
+            { id: 'sp_pz3', name: 'Spadoni - Pizza PZ3 (Lunga lievitazione)', cat: 'Molino Spadoni', w: 320, abs: 68 },
+            { id: 'sp_farro', name: 'Spadoni - Farina di Farro', cat: 'Molino Spadoni', w: 190, abs: 62 },
+            { id: 'sp_grano_duro', name: 'Spadoni - Semola Rimacinata', cat: 'Molino Spadoni', w: 220, abs: 65 }
+        ];
+
+        // State
+        let currentMode = 'pizza'; // 'pizza' | 'teglia' | 'focaccia' | 'pane'
+        let flourMix = [
+            { id: 'cap_nuvola', pct: 80 },
+            { id: 'c_1', pct: 20 }
+        ];
+        let lastRecipeText = '';
+
+        // Initialize
+        window.addEventListener('DOMContentLoaded', () => {
+            renderFlourRows();
+            renderGuide();
+            renderLogs();
+            calculate();
+        });
+
+        // Register Service Worker for PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').catch(() => {});
+            });
+        }
+
+        // Toast Helper
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMsg');
+            if (!toast || !toastMsg) return;
+            toastMsg.innerText = msg;
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            toast.classList.add('opacity-100');
+            setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0', 'pointer-events-none');
+            }, 2500);
+        }
+
+        // Mode Switcher (Pizza vs Teglia vs Focaccia vs Pane)
+        function setMode(mode) {
+            currentMode = mode;
+            const btnPizza = document.getElementById('btnModePizza');
+            const btnTeglia = document.getElementById('btnModeTeglia');
+            const btnFocaccia = document.getElementById('btnModeFocaccia');
+            const btnPane = document.getElementById('btnModePane');
+            const lblCount = document.getElementById('lblCount');
+            const lblWeight = document.getElementById('lblWeight');
+            const inputCount = document.getElementById('inputCount');
+            const inputWeight = document.getElementById('inputWeight');
+            const inputHydration = document.getElementById('inputHydration');
+            const inputOil = document.getElementById('inputOil');
+
+            const activeCls = "py-2.5 px-2 sm:px-3 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center space-x-1.5 transition bg-amber-600 text-white shadow-sm";
+            const inactiveCls = "py-2.5 px-2 sm:px-3 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center space-x-1.5 transition text-slate-600 hover:bg-slate-50";
+
+            btnPizza.className = mode === 'pizza' ? activeCls : inactiveCls;
+            btnTeglia.className = mode === 'teglia' ? activeCls : inactiveCls;
+            btnFocaccia.className = mode === 'focaccia' ? activeCls : inactiveCls;
+            btnPane.className = mode === 'pane' ? activeCls : inactiveCls;
+
+            if (mode === 'pizza') {
+                lblCount.innerText = "Numero Panetti";
+                lblWeight.innerText = "Peso Panetto (g)";
+                inputCount.value = 6;
+                inputWeight.value = 250;
+                inputHydration.value = 66;
+                inputOil.value = 0;
+            } else if (mode === 'teglia') {
+                lblCount.innerText = "Numero Teglie";
+                lblWeight.innerText = "Peso per Teglia (g)";
+                inputCount.value = 1;
+                inputWeight.value = 750;
+                inputHydration.value = 78;
+                inputOil.value = 2.5;
+            } else if (mode === 'focaccia') {
+                lblCount.innerText = "Numero Teglie";
+                lblWeight.innerText = "Peso per Teglia (g)";
+                inputCount.value = 1;
+                inputWeight.value = 800;
+                inputHydration.value = 75;
+                inputOil.value = 4;
+            } else {
+                lblCount.innerText = "Numero Pagnotte";
+                lblWeight.innerText = "Peso Pagnotta (g)";
+                inputCount.value = 1;
+                inputWeight.value = 1000;
+                inputHydration.value = 70;
+                inputOil.value = 0;
+            }
+            renderGuide();
+            calculate();
+        }
+
+        // Yeast Type Switcher
+        function onYeastTypeChange() {
+            const type = document.getElementById('selectYeastType').value;
+            const madreOpts = document.getElementById('madreOptions');
+            if (type === 'madre') {
+                madreOpts.classList.remove('hidden');
+            } else {
+                madreOpts.classList.add('hidden');
+            }
+            calculate();
+        }
+
+        // Render Flour Mix Rows
+        function renderFlourRows() {
+            const container = document.getElementById('flourList');
+            container.innerHTML = '';
+
+            flourMix.forEach((item, idx) => {
+                const row = document.createElement('div');
+                row.className = 'flex items-center gap-2 w-full min-w-0';
+
+                const select = document.createElement('select');
+                select.className = 'flex-1 min-w-0 w-full px-2.5 sm:px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-medium bg-white focus:outline-none focus:ring-2 focus:ring-amber-500 truncate';
+                
+                // Group options by category
+                const cats = [...new Set(FLOUR_DB.map(f => f.cat))];
+                cats.forEach(cat => {
+                    const og = document.createElement('optgroup');
+                    og.label = cat;
+                    FLOUR_DB.filter(f => f.cat === cat).forEach(f => {
+                        const opt = document.createElement('option');
+                        opt.value = f.id;
+                        opt.textContent = `${f.name} (W${f.w})`;
+                        if (f.id === item.id) opt.selected = true;
+                        og.appendChild(opt);
+                    });
+                    select.appendChild(og);
+                });
+                select.onchange = (e) => {
+                    flourMix[idx].id = e.target.value;
+                    calculate();
+                };
+
+                const pctInput = document.createElement('input');
+                pctInput.type = 'number';
+                pctInput.min = 0;
+                pctInput.max = 100;
+                pctInput.value = item.pct;
+                pctInput.className = 'w-16 sm:w-20 shrink-0 px-2 sm:px-2.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold text-center focus:outline-none focus:ring-2 focus:ring-amber-500';
+                pctInput.oninput = (e) => {
+                    flourMix[idx].pct = parseFloat(e.target.value) || 0;
+                    calculate();
+                };
+
+                const pctLabel = document.createElement('span');
+                pctLabel.className = 'text-xs font-bold text-slate-500 shrink-0';
+                pctLabel.textContent = '%';
+
+                const delBtn = document.createElement('button');
+                delBtn.className = 'p-2 shrink-0 text-slate-400 hover:text-rose-600 rounded-lg transition';
+                delBtn.innerHTML = '<i class="ph-bold ph-trash text-base"></i>';
+                delBtn.disabled = flourMix.length <= 1;
+                delBtn.onclick = () => {
+                    if (flourMix.length > 1) {
+                        flourMix.splice(idx, 1);
+                        renderFlourRows();
+                        calculate();
+                    }
+                };
+
+                row.appendChild(select);
+                row.appendChild(pctInput);
+                row.appendChild(pctLabel);
+                row.appendChild(delBtn);
+                container.appendChild(row);
+            });
+        }
+
+        function addFlourRow() {
+            flourMix.push({ id: 'c_0', pct: 0 });
+            renderFlourRows();
+            calculate();
+        }
+
+        // Compute hours between HH:MM start and end
+        function getDurationHours(startStr, endStr) {
+            if (!startStr || !endStr) return 9;
+            const [sh, sm] = startStr.split(':').map(Number);
+            const [eh, em] = endStr.split(':').map(Number);
+            let startMin = sh * 60 + sm;
+            let endMin = eh * 60 + em;
+            if (endMin <= startMin) endMin += 24 * 60; // Next day
+            return Math.max(0.5, (endMin - startMin) / 60);
+        }
+
+        // Main Calculation
+        function calculate() {
+            const count = parseFloat(document.getElementById('inputCount').value) || 1;
+            const weight = parseFloat(document.getElementById('inputWeight').value) || 250;
+            const totalDough = count * weight;
+
+            const hydrPct = parseFloat(document.getElementById('inputHydration').value) || 65;
+            const saltPct = parseFloat(document.getElementById('inputSalt').value) || 2.5;
+            const oilPct = parseFloat(document.getElementById('inputOil').value) || 0;
+            const temp = parseFloat(document.getElementById('inputTemp').value) || 22;
+
+            const startTime = document.getElementById('inputStartTime').value;
+            const endTime = document.getElementById('inputEndTime').value;
+            const totalHours = getDurationHours(startTime, endTime);
+            document.getElementById('totalHoursBadge').innerText = `${totalHours.toFixed(1).replace('.0', '')} ore`;
+
+            const yeastType = document.getElementById('selectYeastType').value;
+
+            // Validate flour mix %
+            const totalPct = flourMix.reduce((sum, f) => sum + (f.pct || 0), 0);
+            const pctStatus = document.getElementById('flourPctStatus');
+            if (Math.abs(totalPct - 100) < 0.01) {
+                pctStatus.className = "font-semibold text-emerald-600 flex items-center space-x-1";
+                pctStatus.innerHTML = `<i class="ph-fill ph-check-circle"></i><span>Totale: 100%</span>`;
+            } else {
+                pctStatus.className = "font-semibold text-rose-600 flex items-center space-x-1";
+                pctStatus.innerHTML = `<i class="ph-fill ph-warning-circle"></i><span>Totale: ${totalPct}% (deve essere 100%)</span>`;
+            }
+
+            // Average W and Absorption
+            let avgW = 0, avgAbs = 0;
+            if (totalPct > 0) {
+                flourMix.forEach(item => {
+                    const info = FLOUR_DB.find(f => f.id === item.id) || FLOUR_DB[0];
+                    const w = item.pct / totalPct;
+                    avgW += info.w * w;
+                    avgAbs += info.abs * w;
+                });
+            }
+            document.getElementById('avgW').innerText = Math.round(avgW);
+            document.getElementById('avgAbs').innerText = `${Math.round(avgAbs)}%`;
+
+            // Total flour needed based on Baker's percentage
+            const sumFactor = 1 + (hydrPct / 100) + (saltPct / 100) + (oilPct / 100);
+            const totalFlour = totalDough / sumFactor;
+            const totalWater = totalFlour * (hydrPct / 100);
+            const saltGrams = totalFlour * (saltPct / 100);
+            const oilGrams = totalFlour * (oilPct / 100);
+
+            let addFlour = totalFlour;
+            let addWater = totalWater;
+            let yeastDisplayHtml = '';
+            let detailHtml = '';
+            let copyLines = [];
+
+            if (yeastType === 'madre') {
+                const lmPct = parseFloat(document.getElementById('inputYeastPct').value) || 20;
+                const lmHydr = (parseFloat(document.getElementById('inputYeastHydr').value) || 100) / 100;
+                const lmGrams = totalFlour * (lmPct / 100);
+                const lmFlour = lmGrams / (1 + lmHydr);
+                const lmWater = lmGrams - lmFlour;
+
+                addFlour = Math.max(0, totalFlour - lmFlour);
+                addWater = Math.max(0, totalWater - lmWater);
+
+                const lmLabel = lmHydr === 1 ? 'Li.Co.Li. (100%)' : (lmHydr === 0.5 ? 'Pasta Madre Solida (50%)' : 'LM Semiliquido (75%)');
+                yeastDisplayHtml = `
+                    <div class="flex justify-between items-center py-2 border-b border-slate-800">
+                        <span class="text-amber-300 font-medium">${lmLabel}</span>
+                        <span class="font-bold text-amber-300">${Math.round(lmGrams)} g</span>
+                    </div>`;
+                detailHtml = `Il lievito madre apporta già <strong>${Math.round(lmFlour)}g di farina</strong> e <strong>${Math.round(lmWater)}g di acqua</strong>, già scalati dai valori qui sopra per mantenere l'idratazione reale al <strong>${hydrPct}%</strong>.<br>A ${temp}°C per ${totalHours.toFixed(1).replace('.0', '')}h: controlla la spinta circa 3 ore prima della cottura.`;
+                copyLines.push(`${lmLabel}: ${Math.round(lmGrams)} g`);
+            } else {
+                // Estimate fresh yeast (g per kg flour) based on hours and temperature
+                const tempFactor = Math.pow(1.09, 22 - temp);
+                const freshPerKg = Math.max(0.5, Math.min(25, (14 / totalHours) * tempFactor));
+                const freshGrams = (totalFlour / 1000) * freshPerKg;
+                const dryGrams = freshGrams / 3;
+
+                if (yeastType === 'fresco') {
+                    yeastDisplayHtml = `
+                        <div class="flex justify-between items-center py-2 border-b border-slate-800">
+                            <span class="text-amber-300 font-medium">Lievito di Birra Fresco</span>
+                            <span class="font-bold text-amber-300">${freshGrams.toFixed(1)} g</span>
+                        </div>`;
+                    detailHtml = `Dose stimata per <strong>${totalHours.toFixed(1).replace('.0', '')} ore</strong> a <strong>${temp}°C</strong> (pari a ${freshPerKg.toFixed(1)}g per kg di farina).`;
+                    copyLines.push(`Lievito di Birra Fresco: ${freshGrams.toFixed(1)} g`);
+                } else {
+                    const sachets = dryGrams / 7;
+                    yeastDisplayHtml = `
+                        <div class="flex justify-between items-center py-2 border-b border-slate-800">
+                            <span class="text-amber-300 font-medium">Lievito Secco (bustina 7g)</span>
+                            <span class="font-bold text-amber-300">${dryGrams.toFixed(1)} g <span class="text-[11px] font-normal text-slate-400">(${sachets.toFixed(2)} bust.)</span></span>
+                        </div>`;
+                    detailHtml = `Equivalente a <strong>${freshGrams.toFixed(1)}g</strong> di lievito fresco, calibrato per <strong>${totalHours.toFixed(1).replace('.0', '')} ore</strong> a <strong>${temp}°C</strong>.`;
+                    copyLines.push(`Lievito Secco: ${dryGrams.toFixed(1)} g (${sachets.toFixed(2)} bustina da 7g)`);
+                }
+            }
+
+            // Build Flour breakdown HTML
+            let floursHtml = '';
+            const safeTotalPct = totalPct > 0 ? totalPct : 100;
+            flourMix.forEach(item => {
+                const info = FLOUR_DB.find(f => f.id === item.id) || FLOUR_DB[0];
+                const g = addFlour * ((item.pct || 0) / safeTotalPct);
+                floursHtml += `
+                    <div class="flex justify-between items-center py-1.5 border-b border-slate-800/80">
+                        <span class="text-slate-300 truncate pr-2">${info.name}</span>
+                        <span class="font-bold whitespace-nowrap">${Math.round(g)} g</span>
+                    </div>`;
+                copyLines.push(`${info.name}: ${Math.round(g)} g`);
+            });
+
+            // Render Results
+            const unitLabel = currentMode === 'pizza' ? 'panetti' : (currentMode === 'pane' ? 'pagnotte' : 'teglie');
+            document.getElementById('resSubtitle').innerText = `Impasto netto per ${count} ${unitLabel} da ${weight}g (${Math.round(totalDough)}g tot) • ${totalHours.toFixed(1).replace('.0', '')}h`;
+
+            document.getElementById('resIngredients').innerHTML = `
+                ${floursHtml}
+                <div class="flex justify-between items-center py-2 border-b border-slate-800">
+                    <span class="text-sky-300 font-medium">Acqua da aggiungere</span>
+                    <span class="font-bold text-sky-300">${Math.round(addWater)} g</span>
+                </div>
+                ${yeastDisplayHtml}
+                <div class="flex justify-between items-center py-2 border-b border-slate-800">
+                    <span class="text-slate-300">Sale</span>
+                    <span class="font-bold">${saltGrams.toFixed(1)} g</span>
+                </div>
+                ${oilGrams > 0 ? `
+                <div class="flex justify-between items-center py-2 border-b border-slate-800">
+                    <span class="text-emerald-300">Olio EVO</span>
+                    <span class="font-bold text-emerald-300">${oilGrams.toFixed(1)} g</span>
+                </div>` : ''}
+            `;
+
+            document.getElementById('resDetailBox').innerHTML = detailHtml;
+
+            lastRecipeText = `LieviCalc (${currentMode.toUpperCase()} - ${count}x${weight}g)\n` +
+                `Idratazione: ${hydrPct}% | Tempo: ${totalHours.toFixed(1)}h a ${temp}°C\n---\n` +
+                copyLines.join('\n') +
+                `\nAcqua: ${Math.round(addWater)} g\nSale: ${saltGrams.toFixed(1)} g` +
+                (oilGrams > 0 ? `\nOlio EVO: ${oilGrams.toFixed(1)} g` : '');
+        }
+
+        // Render Guide Section
+        function renderGuide() {
+            const title = document.getElementById('guideTitle');
+            const subtitle = document.getElementById('guideSubtitle');
+            const badge = document.getElementById('guideBadge');
+            const content = document.getElementById('guideContent');
+            const breadSelect = document.getElementById('breadCookingSelect');
+            const ovenDoorSelect = document.getElementById('ovenDoorSelect');
+
+            if (currentMode === 'pizza') {
+                breadSelect.classList.add('hidden');
+                ovenDoorSelect.classList.add('hidden');
+                title.innerText = "Guida: Procedimento & Cottura Pizza";
+                subtitle.innerText = "Consigli per pizza tonda al piatto, in forno pizza o di casa.";
+                badge.innerText = "Pizza";
+                content.innerHTML = `
+                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 space-y-2">
+                        <h3 class="text-sm font-bold text-slate-800 flex items-center space-x-2">
+                            <i class="ph-fill ph-drop text-amber-600 text-lg"></i>
+                            <span>1. Impasto e Autolisi</span>
+                        </h3>
+                        <ul class="text-xs text-slate-600 space-y-1.5 list-disc pl-4 leading-relaxed">
+                            <li><strong>Autolisi (facoltativa):</strong> Mescola farina e 55% di acqua, lascia riposare 30-40 min per sviluppare il glutine senza sforzo.</li>
+                            <li><strong>Inserimento:</strong> Aggiungi il lievito, poi l'acqua rimasta a filo e il sale verso la fine.</li>
+                            <li><strong>Pieghe:</strong> Fai 2 giri di pieghe di rinforzo a distanza di 20 minuti prima di puntare.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 space-y-2">
+                        <h3 class="text-sm font-bold text-slate-800 flex items-center space-x-2">
+                            <i class="ph-fill ph-clock text-amber-600 text-lg"></i>
+                            <span>2. Gestione Panetti</span>
+                        </h3>
+                        <ul class="text-xs text-slate-600 space-y-1.5 list-disc pl-4 leading-relaxed">
+                            <li><strong>Staglio:</strong> Forma panetti sodi e lisci e disponili in cassetta chiusa ermeticamente.</li>
+                            <li><strong>Se corrono troppo:</strong> Se li vedi già gonfi e rilassati con ore di anticipo, fai un freno in frigo di 1,5h a scatola chiusa.</li>
+                            <li><strong>Stesura:</strong> Estrai con spatola semolata e spingi l'aria dal centro verso il cornicione.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 space-y-2">
+                        <h3 class="text-sm font-bold text-slate-800 flex items-center space-x-2">
+                            <i class="ph-fill ph-flame text-amber-600 text-lg"></i>
+                            <span>3. Cottura</span>
+                        </h3>
+                        <ul class="text-xs text-slate-600 space-y-1.5 list-disc pl-4 leading-relaxed">
+                            <li><strong>Forno Pizza (400-450°C):</strong> Cottura rapida in 60-90 secondi, girando la pizza a metà tempo.</li>
+                            <li><strong>Forno di casa (250°C):</strong> Usa pietra refrattaria o teglia rovente preriscaldata per 40 min. Inforna sul ripiano basso con solo pomodoro (4-5 min), poi aggiungi mozzarella in alto/grill (2-3 min).</li>
+                        </ul>
+                    </div>
+                `;
+            } else if (currentMode === 'teglia') {
+                breadSelect.classList.add('hidden');
+                ovenDoorSelect.classList.add('hidden');
+                title.innerText = "Guida: Procedimento & Cottura Pizza in Teglia";
+                subtitle.innerText = "Alta idratazione, croccante fuori e soffice dentro (teglia classica 30x40 cm).";
+                badge.innerText = "Pizza in Teglia";
+                content.innerHTML = `
+                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 space-y-2">
+                        <h3 class="text-sm font-bold text-slate-800 flex items-center space-x-2">
+                            <i class="ph-fill ph-drop text-amber-600 text-lg"></i>
+                            <span>1. Impasto e Pieghe</span>
+                        </h3>
+                        <ul class="text-xs text-slate-600 space-y-1.5 list-disc pl-4 leading-relaxed">
+                            <li><strong>Alta idratazione (75-80%):</strong> Usa farine forti (W300+ o mix con Manitoba). Aggiungi l'acqua fredda un po' alla volta.</li>
+                            <li><strong>Olio e Sale:</strong> Inserisci l'olio EVO alla fine, a impasto già incordato, per favorire friabilità in cottura.</li>
+                            <li><strong>Pieghe in ciotola:</strong> Fai 3 giri di pieghe (ogni 20 min) prima di chiudere e mettere in frigo.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 space-y-2">
+                        <h3 class="text-sm font-bold text-slate-800 flex items-center space-x-2">
+                            <i class="ph-fill ph-hand-grabbing text-amber-600 text-lg"></i>
+                            <span>2. Formatura e Tagli</span>
+                        </h3>
+                        <ul class="text-xs text-slate-600 space-y-1.5 list-disc pl-4 leading-relaxed">
+                            <li><strong>Maturazione:</strong> Dopo 24-48 ore in frigo (4°C), staglia e lascia a temperatura ambiente 3-4 ore fino al raddoppio.</li>
+                            <li><strong>Stesura delicata:</strong> Rovescia il panetto su abbondante semola rimacinata. Schiaccia con i polpastrelli dal centro verso l'esterno senza schiacciare il bordo.</li>
+                            <li><strong>In teglia:</strong> Trasferisci nella teglia leggermente unta e finisci di allargare gli angoli.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 space-y-2">
+                        <h3 class="text-sm font-bold text-slate-800 flex items-center space-x-2">
+                            <i class="ph-fill ph-flame text-amber-600 text-lg"></i>
+                            <span>3. Cottura in Forno Statico</span>
+                        </h3>
+                        <ul class="text-xs text-slate-600 space-y-1.5 list-disc pl-4 leading-relaxed">
+                            <li><strong>Preriscaldamento:</strong> Porta il forno al massimo (250°C statico).</li>
+                            <li><strong>Ripiano basso (10-12 min):</strong> Condisci con pomodoro e olio, poi inforna sul ripiano più basso (o a diretto contatto con la base) finché il fondo è dorato e croccante.</li>
+                            <li><strong>Finitura (3-5 min):</strong> Aggiungi la mozzarella ben scolata e sposta la teglia a metà altezza per far sciogliere il formaggio senza bruciare il fondo.</li>
+                        </ul>
+                    </div>
+                `;
+            } else if (currentMode === 'focaccia') {
+                breadSelect.classList.add('hidden');
+                ovenDoorSelect.classList.add('hidden');
+                title.innerText = "Guida: Procedimento & Cottura Focaccia";
+                subtitle.innerText = "Soffice dentro, croccante sui bordi e ricca di olio EVO e salamoia.";
+                badge.innerText = "Focaccia";
+                content.innerHTML = `
+                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 space-y-2">
+                        <h3 class="text-sm font-bold text-slate-800 flex items-center space-x-2">
+                            <i class="ph-fill ph-drop text-amber-600 text-lg"></i>
+                            <span>1. Impasto e Olio</span>
+                        </h3>
+                        <ul class="text-xs text-slate-600 space-y-1.5 list-disc pl-4 leading-relaxed">
+                            <li><strong>Idratazione morbida (72-78%):</strong> Unisci farina, acqua e lievito, poi il sale verso la fine.</li>
+                            <li><strong>Olio EVO (4%):</strong> Incorpora l'olio poco alla volta quando l'impasto è già incordato per una mollica soffice e profumata.</li>
+                            <li><strong>Pieghe:</strong> Fai 2-3 giri di pieghe ogni 20 min, poi lascia puntare fino al raddoppio.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 space-y-2">
+                        <h3 class="text-sm font-bold text-slate-800 flex items-center space-x-2">
+                            <i class="ph-fill ph-hand-grabbing text-amber-600 text-lg"></i>
+                            <span>2. Stesura e Salamoia</span>
+                        </h3>
+                        <ul class="text-xs text-slate-600 space-y-1.5 list-disc pl-4 leading-relaxed">
+                            <li><strong>In teglia ben unta:</strong> Trasferisci l'impasto nella teglia (es. 30x40 cm) e fallo riposare 30-45 min coperto finché si rilassa.</li>
+                            <li><strong>Fossette:</strong> Stendi delicatamente fino ai bordi, poi affonda i polpastrelli decisi per creare i caratteristici buchi.</li>
+                            <li><strong>Salamoia:</strong> Versa un'emulsione di acqua tiepida, olio EVO e un pizzico di sale grosso/fino (più rosmarino se piace) prima dell'ultimo riposo di 20-30 min.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 space-y-2">
+                        <h3 class="text-sm font-bold text-slate-800 flex items-center space-x-2">
+                            <i class="ph-fill ph-flame text-amber-600 text-lg"></i>
+                            <span>3. Cottura</span>
+                        </h3>
+                        <ul class="text-xs text-slate-600 space-y-1.5 list-disc pl-4 leading-relaxed">
+                            <li><strong>Forno Statico (220-230°C):</strong> Preriscalda bene il forno e inforna sul ripiano medio-basso.</li>
+                            <li><strong>Tempo (18-22 min):</strong> Cuoci finché la superficie è ben dorata nelle parti alte e il fondo è croccante.</li>
+                            <li><strong>Tocco finale:</strong> Appena sfornata, spennella leggermente con un filo di olio EVO per mantenerla morbida e lucida.</li>
+                        </ul>
+                    </div>
+                `;
+            } else {
+                breadSelect.classList.remove('hidden');
+                ovenDoorSelect.classList.remove('hidden');
+                const method = breadSelect.value;
+                const door = ovenDoorSelect.value;
+
+                title.innerText = "Guida: Procedimento & Cottura Pane";
+                subtitle.innerText = method === 'pietra' ? "Cottura su pietra refrattaria con gestione vapore." : "Cottura in pentola di ghisa o cocotte.";
+                badge.innerText = "Pane";
+
+                const dryStep = door === 'socchiuso'
+                    ? `<li><strong>Asciugatura finale (10 min):</strong> Abbassa a 180°C e tieni lo <strong>sportello socchiuso ("a spiffero")</strong> inserendo un cucchiaio di legno, così l'umidità esce e la crosta resta croccante.</li>`
+                    : `<li><strong>Asciugatura finale (10 min):</strong> Poiché il forno si blocca se aperto, tieni lo <strong>sportello chiuso</strong> ma passa alla modalità <strong>ventilato a 180°C</strong> per gli ultimi 10 minuti per asciugare bene la crosta.</li>`;
+
+                const bakingCard = method === 'pietra'
+                    ? `<ul class="text-xs text-slate-600 space-y-1.5 list-disc pl-4 leading-relaxed">
+                            <li><strong>Preriscaldamento:</strong> Scalda il forno con la <strong>pietra refrattaria</strong> al massimo (250°C statico) per 45 minuti, con un pentolino di acqua bollente sul fondo.</li>
+                            <li><strong>Primi 20 min (240°C statico):</strong> Inforna il pane con vapore per favorire lo sviluppo in altezza.</li>
+                            <li><strong>Successivi 25 min (200°C statico):</strong> Togli il pentolino dell'acqua e prosegui la cottura.</li>
+                            ${dryStep}
+                        </ul>`
+                    : `<ul class="text-xs text-slate-600 space-y-1.5 list-disc pl-4 leading-relaxed">
+                            <li><strong>Preriscaldamento:</strong> Scalda la <strong>pentola in ghisa con coperchio</strong> in forno a 250°C per 40 minuti.</li>
+                            <li><strong>Primi 20 min (240°C, coperchio chiuso):</strong> Inserisci il pane nella pentola rovente e chiudi subito il coperchio per trattenere il vapore.</li>
+                            <li><strong>Successivi 25 min (200°C, senza coperchio):</strong> Togli il coperchio per far dorare la crosta.</li>
+                            ${dryStep}
+                        </ul>`;
+
+                content.innerHTML = `
+                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 space-y-2">
+                        <h3 class="text-sm font-bold text-slate-800 flex items-center space-x-2">
+                            <i class="ph-fill ph-drop text-amber-600 text-lg"></i>
+                            <span>1. Autolisi e Pieghe</span>
+                        </h3>
+                        <ul class="text-xs text-slate-600 space-y-1.5 list-disc pl-4 leading-relaxed">
+                            <li><strong>Autolisi:</strong> Mescola farina e acqua e lascia riposare 45-60 min prima di aggiungere il lievito.</li>
+                            <li><strong>Pieghe:</strong> Esegui 3-4 giri di pieghe (Coil Folds o Stretch & Fold) ogni 30 minuti.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 space-y-2">
+                        <h3 class="text-sm font-bold text-slate-800 flex items-center space-x-2">
+                            <i class="ph-fill ph-hand-grabbing text-amber-600 text-lg"></i>
+                            <span>2. Formatura e Tagli</span>
+                        </h3>
+                        <ul class="text-xs text-slate-600 space-y-1.5 list-disc pl-4 leading-relaxed">
+                            <li><strong>Formatura:</strong> Dai tensione esterna formando il filone o la pagnotta e riponi nel cestino infarinato (semola/riso).</li>
+                            <li><strong>Taglio (Scoring):</strong> Prima di infornare, incidi con una lametta inclinata a 45° per guidare l'apertura in forno.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 space-y-2">
+                        <h3 class="text-sm font-bold text-slate-800 flex items-center space-x-2">
+                            <i class="ph-fill ph-flame text-amber-600 text-lg"></i>
+                            <span>3. Cottura (${method === 'pietra' ? 'Pietra Refrattaria' : 'Pentola in Ghisa'})</span>
+                        </h3>
+                        ${bakingCard}
+                    </div>
+                `;
+            }
+        }
+
+        // Copy Recipe to Clipboard (iframe-safe)
+        function copyRecipe() {
+            const ta = document.createElement('textarea');
+            ta.value = lastRecipeText;
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast('Ricetta copiata negli appunti!');
+            } catch (err) {
+                showToast('Impossibile copiare automaticamente.');
+            }
+            document.body.removeChild(ta);
+        }
+
+        // LocalStorage Log Management
+        function saveCurrentToLog() {
+            const logs = JSON.parse(localStorage.getItem('lievicalc_logs') || '[]');
+            const modeLabel = currentMode === 'pizza' ? 'Pizza' : (currentMode === 'teglia' ? 'In Teglia' : (currentMode === 'focaccia' ? 'Focaccia' : 'Pane'));
+            const entry = {
+                id: Date.now(),
+                date: new Date().toLocaleDateString('it-IT', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }),
+                mode: modeLabel,
+                summary: document.getElementById('resSubtitle').innerText,
+                recipe: lastRecipeText
+            };
+            logs.unshift(entry);
+            localStorage.setItem('lievicalc_logs', JSON.stringify(logs.slice(0, 20)));
+            renderLogs();
+            showToast('Ricetta salvata nel Diario!');
+        }
+
+        function renderLogs() {
+            const container = document.getElementById('logContainer');
+            const logs = JSON.parse(localStorage.getItem('lievicalc_logs') || '[]');
+            if (logs.length === 0) {
+                container.innerHTML = 'Nessuna ricetta salvata. Clicca su "Salva nel Diario" per tenere traccia dei tuoi impasti.';
+                return;
+            }
+            container.innerHTML = logs.map(l => `
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex items-start justify-between gap-2">
+                    <div>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-800">${l.mode}</span>
+                            <span class="text-[11px] text-slate-400 font-medium">${l.date}</span>
+                        </div>
+                        <p class="text-xs font-semibold text-slate-800 mt-1">${l.summary}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function clearLogs() {
+            localStorage.removeItem('lievicalc_logs');
+            renderLogs();
+            showToast('Diario svuotato.');
+        }
+    </script>
+</body>
+</html>

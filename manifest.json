@@ -1,0 +1,23 @@
+{
+  "name": "LieviCalc - Calcolatore Pizza, Teglia, Focaccia e Pane",
+  "short_name": "LieviCalc",
+  "description": "Calcolatore per impasti di pizza, teglia, focaccia e pane con mix farine e lievito madre o di birra.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#d97706",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%23d97706'/%3E%3Ctext x='50%25' y='54%25' font-size='108' text-anchor='middle' dominant-baseline='middle'%3E%F0%9F%8D%95%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23d97706'/%3E%3Ctext x='50%25' y='54%25' font-size='288' text-anchor='middle' dominant-baseline='middle'%3E%F0%9F%8D%95%3C/text%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
