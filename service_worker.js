@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lievicalc-v1';
+const CACHE_NAME = 'lievicalc-v2';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
