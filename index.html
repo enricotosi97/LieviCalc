@@ -33,19 +33,31 @@
         ::-webkit-scrollbar-track { background: #f1f5f9; }
         ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
         ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
-        .guided-overlay { position: fixed; inset: 0; z-index: 80; height: 100vh; height: 100dvh; overflow: hidden; background: #f8fafc; display: flex; flex-direction: column; }
+        /* Guided mode: one clear focal point, designed for quick glances in the kitchen. */
+        .guided-overlay { position: fixed; inset: 0; z-index: 80; height: 100vh; height: 100dvh; overflow: hidden; background: #f5f3ee; display: flex; flex-direction: column; }
         .guided-overlay[hidden] { display: none !important; }
         .guided-overlay > header, .guided-overlay > footer { flex: 0 0 auto; }
-        .guided-step-card { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; justify-content: flex-start; max-width: 760px; width: 100%; margin: 0 auto; padding: 1.5rem; }
-        .guided-action { min-height: 68px; font-size: 1.05rem; font-weight: 800; border-radius: 1rem; touch-action: manipulation; }
-        .guided-ingredients { display: grid; gap: .55rem; margin-top: 1.1rem; }
-        .guided-ingredient { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .8rem 1rem; border: 1px solid #e2e8f0; border-radius: .9rem; background: white; }
-        .guided-ingredient-name { font-size: .98rem; line-height: 1.25; font-weight: 650; color: #334155; }
-        .guided-ingredient-amount { white-space: nowrap; font-size: 1.15rem; font-weight: 850; color: #0f172a; }
-        .guided-voice-btn { min-height: 52px; border-radius: 1rem; padding: .7rem 1rem; font-weight: 800; touch-action: manipulation; }
-        .guided-voice-status { min-height: 1.4rem; }
-        @media (max-width: 640px) { .guided-step-card { padding: 1rem 1rem 1.25rem; } .guided-overlay > footer { padding: .65rem .75rem max(.75rem, env(safe-area-inset-bottom)); } .guided-action { min-height: 72px; font-size: 1.1rem; } }
-        .guided-step-card::-webkit-scrollbar { width: 5px; } .guided-step-card::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
+        .guided-topbar { background: #fff; border-bottom: 1px solid #e7e5e4; padding: .8rem 1.1rem .7rem; }
+        .guided-step-card { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; width: 100%; max-width: 680px; margin: 0 auto; padding: clamp(1.1rem, 4vw, 2.2rem); display: flex; flex-direction: column; gap: 1.1rem; }
+        .guided-current-card { background: #fff; border: 1px solid #e7e5e4; border-radius: 1.5rem; padding: clamp(1.25rem, 4vw, 2rem); box-shadow: 0 8px 28px rgba(41,37,36,.06); }
+        .guided-eyebrow { display: inline-flex; align-items: center; gap: .5rem; color: #a16207; background: #fef3c7; border-radius: 999px; padding: .45rem .8rem; font-size: .72rem; font-weight: 850; letter-spacing: .07em; text-transform: uppercase; }
+        .guided-step-card h2 { font-size: clamp(2rem, 7vw, 3.1rem); line-height: 1.04; letter-spacing: -.045em; font-weight: 850; color: #1c1917; margin-top: 1rem; }
+        .guided-instruction-label { color: #78716c; font-size: .72rem; font-weight: 850; letter-spacing: .1em; text-transform: uppercase; margin-bottom: .5rem; }
+        .guided-instruction { color: #292524; font-size: clamp(1.12rem, 3.5vw, 1.35rem); line-height: 1.58; font-weight: 500; }
+        .guided-tip-card { border-radius: 1.25rem; background: #ecfdf5; border: 1px solid #bbf7d0; padding: 1.1rem 1.2rem; color: #14532d; }
+        .guided-tip-card p { font-size: .72rem; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; color: #15803d; margin-bottom: .4rem; }
+        .guided-tip-card div { font-size: 1rem; line-height: 1.55; }
+        .guided-meta { color: #78716c; font-size: .85rem; font-weight: 650; }
+        .guided-timing { border-radius: 1rem; background: #eff6ff; border: 1px solid #bfdbfe; padding: .9rem 1rem; color: #1e40af; font-size: .95rem; line-height: 1.45; font-weight: 750; }
+        .guided-ingredients { display: grid; gap: .5rem; margin-top: .8rem; }
+        .guided-ingredient { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .8rem .9rem; border: 1px solid #e7e5e4; border-radius: .85rem; background: #fafaf9; }
+        .guided-ingredient-name { font-size: .95rem; line-height: 1.3; font-weight: 650; color: #44403c; }
+        .guided-ingredient-amount { white-space: nowrap; font-size: 1.08rem; font-weight: 850; color: #1c1917; }
+        .guided-action { min-height: 64px; font-size: 1.05rem; font-weight: 850; border-radius: 1.1rem; touch-action: manipulation; box-shadow: 0 4px 12px rgba(180,83,9,.18); }
+        .guided-back { min-height: 44px; padding: .45rem .8rem; color: #78716c; font-size: .9rem; font-weight: 700; }
+        .guided-footer { background: rgba(255,255,255,.97); border-top: 1px solid #e7e5e4; padding: .85rem 1rem max(.85rem, env(safe-area-inset-bottom)); }
+        @media (max-width: 640px) { .guided-topbar { padding: .65rem .85rem; } .guided-step-card { padding: 1rem .85rem 1.25rem; gap: .8rem; } .guided-current-card { border-radius: 1.2rem; padding: 1.25rem 1.1rem; } .guided-footer { padding: .7rem .85rem max(.8rem, env(safe-area-inset-bottom)); } .guided-action { min-height: 68px; font-size: 1.08rem; } }
+        .guided-step-card::-webkit-scrollbar { width: 4px; } .guided-step-card::-webkit-scrollbar-thumb { background: #d6d3d1; border-radius: 99px; }
     </style>
 </head>
 <body class="min-h-screen pb-16 overflow-x-hidden">
@@ -357,38 +369,33 @@
         </section>
     </main>
 
-    <!-- Modalità guidata: interfaccia a tutto schermo e comandi grandi per l'uso in cucina -->
+    <!-- Modalità guidata: una sola fase alla volta, gerarchia visiva semplificata -->
     <section id="guidedOverlay" class="guided-overlay" hidden aria-modal="true" role="dialog" aria-labelledby="guidedStepTitle">
-        <header class="bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between gap-3 shadow-sm">
-            <div class="min-w-0">
-                <p id="guidedModeLabel" class="text-[11px] uppercase tracking-wide font-bold text-amber-700">Preparazione guidata · Pane</p>
-                <p id="guidedProgress" class="text-sm font-bold text-slate-600">Passaggio 1 di 7</p>
+        <header class="guided-topbar">
+            <div class="max-w-3xl mx-auto flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                    <p id="guidedModeLabel" class="text-xs font-extrabold text-stone-700 truncate">Preparazione · Pane</p>
+                    <p id="guidedProgress" class="text-xs font-semibold text-stone-500 mt-1">Fase 1 di 7</p>
+                </div>
+                <button type="button" onclick="closeGuidedMode()" class="shrink-0 w-11 h-11 rounded-full bg-stone-100 text-stone-700 font-bold text-xl hover:bg-stone-200" aria-label="Chiudi">×</button>
             </div>
-            <button type="button" onclick="closeGuidedMode()" class="shrink-0 min-w-[48px] min-h-[48px] rounded-xl bg-slate-100 text-slate-700 font-bold text-xl" aria-label="Chiudi">×</button>
+            <div class="max-w-3xl mx-auto mt-3 h-1.5 rounded-full bg-stone-200 overflow-hidden"><div id="guidedProgressBar" class="h-full rounded-full bg-amber-500 transition-all" style="width:14.285%"></div></div>
         </header>
-        <div class="h-1.5 bg-slate-200"><div id="guidedProgressBar" class="h-full bg-amber-500 transition-all" style="width:14.285%"></div></div>
-        <div class="bg-white border-b border-slate-200 px-3 py-3">
-            <div class="max-w-3xl mx-auto grid grid-cols-2 gap-2">
-                <button id="guidedVoiceToggle" type="button" onclick="toggleGuidedVoice()" class="guided-voice-btn bg-slate-900 text-white flex items-center justify-center gap-2"><i class="ph-fill ph-microphone text-lg"></i><span>Attiva voce</span></button>
-                <button id="guidedSpeakButton" type="button" onclick="speakGuidedStep(true)" class="guided-voice-btn bg-amber-50 text-amber-900 border border-amber-200 flex items-center justify-center gap-2"><i class="ph-fill ph-speaker-high text-lg"></i><span>Leggi passaggio</span></button>
-            </div>
-            <p id="guidedVoiceStatus" class="guided-voice-status max-w-3xl mx-auto mt-2 text-center text-xs text-slate-500" aria-live="polite">Puoi usare la voce: “avanti”, “indietro”, “ripeti”, “chiudi”.</p>
-        </div>
         <main class="guided-step-card">
-            <div id="guidedRecipeSummary" class="mb-5 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-950">Ricetta · Parametri</div>
-            <p id="guidedStepKicker" class="text-sm font-extrabold uppercase tracking-wider text-amber-700 mb-3">FASE 1</p>
-            <h2 id="guidedStepTitle" class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight">Prepara gli ingredienti</h2>
-            <p id="guidedStepBody" class="mt-4 text-lg sm:text-xl leading-relaxed text-slate-800">Segui le quantità della ricetta.</p>
-            <div id="guidedTiming" hidden class="mt-4 rounded-xl bg-blue-50 border border-blue-200 px-4 py-3 text-sm font-bold text-blue-900"></div>
-            <div id="guidedIngredients" class="guided-ingredients" hidden aria-label="Ingredienti e quantità"></div>
-            <div id="guidedStepTip" class="mt-5 rounded-2xl bg-slate-100 border border-slate-200 p-4 text-base leading-relaxed text-slate-800">Tieni a portata di mano tutti gli ingredienti.</div>
+            <section class="guided-current-card">
+                <h2 id="guidedStepTitle">Prepara gli ingredienti</h2>
+                <div class="mt-7">
+                    <p id="guidedStepBody" class="guided-instruction" aria-live="polite">Segui le quantità della ricetta.</p>
+                </div>
+                <div id="guidedTiming" class="guided-timing mt-5" hidden></div>
+                <div id="guidedIngredients" class="mt-6" hidden aria-label="Ingredienti e quantità"></div>
+            </section>
         </main>
-        <footer class="bg-white border-t border-slate-200 p-3 sm:p-4">
-            <div class="max-w-3xl mx-auto grid grid-cols-2 gap-3">
-                <button id="guidedPrev" type="button" onclick="moveGuidedStep(-1)" class="guided-action bg-slate-100 text-slate-700 disabled:opacity-40" disabled>Indietro</button>
-                <button id="guidedNext" type="button" onclick="moveGuidedStep(1)" class="guided-action bg-amber-600 text-white">Avanti</button>
+        <footer class="guided-footer">
+            <div class="max-w-3xl mx-auto flex items-center gap-3">
+                <button id="guidedPrev" type="button" onclick="moveGuidedStep(-1)" class="guided-back" disabled>Indietro</button>
+                <button id="guidedNext" type="button" onclick="moveGuidedStep(1)" class="guided-action flex-1 bg-amber-600 hover:bg-amber-700 text-white">Fatto, continua</button>
             </div>
-            <p id="guidedWakeStatus" class="text-center text-[11px] text-slate-400 mt-2">Lo schermo resterà attivo durante la guida, se il browser lo consente.</p>
         </footer>
     </section>
 
@@ -399,7 +406,7 @@
     </div>
 
     <script>
-        // Database Farine (Molino Spadoni + Classiche)
+        // Database farine: tipologie generiche e farine di marca opzionali
         const FLOUR_DB = [
             // Farine Classiche
             { id: 'c_00_debole', name: '00 Debole (Generica)', cat: 'Classiche', w: 180, abs: 56 },
@@ -447,16 +454,12 @@
         let currentLang = ['it','en','ru'].includes(localStorage.getItem('lievicalc_lang')) ? localStorage.getItem('lievicalc_lang') : 'it';
         let currentMode = 'pizza'; // 'pizza' | 'teglia' | 'focaccia' | 'pane'
         let flourMix = [
-            { id: 'cap_nuvola', pct: 80 },
-            { id: 'c_1', pct: 20 }
+            { id: 'c_0', pct: 100 }
         ];
         let lastRecipeText = '';
         let lastCalculation = null;
         let guidedSteps = [];
         let guidedStepIndex = 0;
-        let guidedRecognition = null;
-        let guidedVoiceEnabled = false;
-        let guidedVoiceRestart = false;
         let screenWakeLock = null;
 
         const I18N = {
@@ -1539,7 +1542,7 @@
             const yeastGrams = yeastType === 'fresco' ? totalFlour * freshPerKg / 1000 : (yeastType === 'secco' ? totalFlour * freshPerKg / 3000 : 0);
             const drySachets = yeastType === 'secco' ? yeastGrams / 7 : 0;
             const calculatedMass = addFlour + addWater + starterGrams + yeastGrams + saltGrams + oilGrams;
-            lastCalculation = { mode: currentMode, totalDough, totalFlour, totalWater, addFlour, addWater, starterGrams, starterFlour, starterWater, yeastGrams, saltGrams, oilGrams, calculatedMass, massDelta: calculatedMass - totalDough, adjustmentPct, hydration, saltPct, oilPct, taHours, fridgeHours, temp, flourMix: flourMix.map(f => ({id:f.id,pct:Number(f.pct)})) };
+            lastCalculation = { mode: currentMode, count, weight, totalDough, totalFlour, totalWater, addFlour, addWater, starterGrams, starterFlour, starterWater, yeastGrams, saltGrams, oilGrams, calculatedMass, massDelta: calculatedMass - totalDough, adjustmentPct, hydration, saltPct, oilPct, taHours, fridgeHours, temp, flourMix: flourMix.map(f => ({id:f.id,pct:Number(f.pct)})) };
 
             // Carico effettivo della teglia (g/m²): confronto con l'intervallo orientativo del profilo.
             let trayInfoHtml = '';
@@ -1722,46 +1725,96 @@
             const fridge = Number(c.fridgeHours || 0);
             const room = Number(c.taHours || 0);
             const temp = Number(c.temp || 22);
-            const hydration = Number(c.hydration || 0);
-            const oil = Number(c.oilPct || 0);
-            const start = document.getElementById('inputStartTime')?.value || '';
-            const end = document.getElementById('inputEndTime')?.value || '';
-            const day = Number(document.getElementById('selectEndDayOffset')?.value || 0);
-            const names = {it:{pizza:'Pizza tonda',teglia:'Pizza in teglia',focaccia:'Focaccia',pane:'Pane'},en:{pizza:'Round pizza',teglia:'Pan pizza',focaccia:'Focaccia',pane:'Bread'},ru:{pizza:'Круглая пицца',teglia:'Пицца на противне',focaccia:'Фокачча',pane:'Хлеб'}}[lang];
-            const yeastName = {it:{madre:'lievito madre',fresco:'lievito di birra fresco',secco:'lievito di birra secco'},en:{madre:'sourdough starter',fresco:'fresh yeast',secco:'dry yeast'},ru:{madre:'закваска',fresco:'свежие дрожжи',secco:'сухие дрожжи'}}[lang][yeast];
-            const fmtG = n => `${(Number(n)||0).toLocaleString(lang==='it'?'it-IT':lang==='ru'?'ru-RU':'en-US',{maximumFractionDigits:1})} g`;
+            const ballCount = Math.max(1, Number(c.count) || 1);
+            const ballWeight = Math.max(0, Number(c.weight) || 0);
+            const names = {it:{pizza:'Pizza tonda',teglia:'Pizza in teglia',focaccia:'Focaccia',pane:'Pane'},en:{pizza:'Round pizza',teglia:'Pan pizza',focaccia:'Focaccia',pane:'Bread'},ru:{pizza:'Круглая пицца',teglia:'Пицца на противне',focaccia:'Фокачча',pane:'Хлеб'}}[lang] || {pizza:'Pizza',teglia:'Pan pizza',focaccia:'Focaccia',pane:'Bread'};
+            const step = (title, body, timing='') => ({title,body,timing});
             const plan = lang==='it' ? `${formatHumanDuration(room)} a ${temp}°C${fridge>0?` + ${formatHumanDuration(fridge)} in frigorifero`:''}` : `${formatHumanDuration(room)} at ${temp}°C${fridge>0?` + ${formatHumanDuration(fridge)} refrigerated`:''}`;
-            const schedule = start && end ? `${start} → ${end}${day>0?` (+${day} ${lang==='it'?'giorni':'days'})`:''}` : '';
-            const step = (title, body, tip, timing='') => ({title,body,tip,timing});
-            let steps=[];
-            if(lang==='it') {
-                steps.push(step('Prepara e pesa','Prepara la bilancia e pesa tutti gli ingredienti della scheda. Il lievito previsto è '+yeastName+'. L’idratazione è '+hydration+'%, sale '+c.saltPct+'%'+(oil>0?`, olio ${oil}%`:', senza olio')+'.','Non aggiungere farina o acqua “a occhio” all’inizio: usa le quantità calcolate.'));
-                if(yeast==='madre') steps.push(step('Controlla il lievito madre','Usa il lievito madre quando è attivo, aumentato di volume e pieno di bolle. Se hai selezionato “freddo/lento”, considera che l’impasto potrebbe richiedere più tempo.','Se il lievito è collassato o ha un odore molto pungente, il risultato può essere più lento e acido.'));
-                else steps.push(step('Prepara il lievito','Per il lievito fresco sbriciolalo nell’acqua prevista. Quello secco può essere mescolato alla farina; se la confezione indica diversamente, segui le istruzioni del produttore.','Non versare il sale direttamente sul lievito concentrato.'));
-                let mix = mode==='pizza' ? 'Metti la farina in una ciotola. Sciogli il lievito in parte dell’acqua e incorporalo. Aggiungi gradualmente l’acqua restante; unisci il sale verso la fine. Lavora fino a ottenere una massa liscia ed elastica.' : mode==='teglia' ? 'Metti la farina in una ciotola capiente. Aggiungi lievito e circa tre quarti dell’acqua. Quando l’impasto prende consistenza, incorpora il resto poco per volta. Aggiungi il sale e infine l’olio.' : mode==='focaccia' ? 'Mescola farina, lievito e gran parte dell’acqua. Incorpora l’acqua restante poco per volta. Aggiungi sale e olio quando l’impasto è già formato; lavora fino a distribuirli bene.' : 'Mescola farina, lievito e gran parte dell’acqua. Aggiungi l’acqua restante gradualmente. Quando l’impasto è formato incorpora il sale; aggiungi l’olio solo se previsto.';
-                steps.push(step('Impasta',mix, hydration>=78?'Con questa idratazione l’impasto sarà morbido e appiccicoso: usa una spatola o mani leggermente bagnate, non compensare subito con altra farina.': 'Fermati quando l’impasto è omogeneo e abbastanza elastico. Non serve scaldarlo lavorandolo troppo.'));
-                if(mode==='teglia'||mode==='focaccia') steps.push(step('Fai le pieghe di rinforzo','Lascia riposare 20 minuti coperto. Poi tira un lembo dell’impasto e ripiegalo verso il centro; ripeti sui quattro lati. Ripeti il giro altre 1–2 volte, ogni 20 minuti.','L’impasto dovrebbe diventare progressivamente più liscio e sostenuto. Se si strappa, lascialo riposare prima di continuare.'));
-                else steps.push(step('Riposo iniziale','Copri la ciotola e lascia riposare 20–30 minuti. Se l’impasto è ancora poco elastico, fai un giro di pieghe delicato e ricopri.','Il riposo rende l’impasto più facile da lavorare e riduce la necessità di aggiungere farina.'));
-                if(fridge>0) steps.push(step('Fermentazione: prima parte e frigorifero',`Segui il programma impostato: circa ${formatHumanDuration(room)} a ${temp}°C e ${formatHumanDuration(fridge)} in frigorifero a circa 4°C. Prima del frigo copri bene il contenitore.`,`In frigorifero la crescita rallenta, ma non si ferma del tutto. Non lasciare l’impasto scoperto: la superficie si seccherebbe.`,plan));
-                else steps.push(step('Prima lievitazione',`Lascia l’impasto coperto a circa ${temp}°C. Il tempo indicato nel piano è ${formatHumanDuration(room)}: controlla comunque il volume e l’aspetto, non soltanto l’orologio.`,`È pronto per la fase successiva quando è visibilmente più gonfio, con bolle e una consistenza più ariosa. Se resta compatto, dagli altro tempo.`,plan));
-                if(mode==='pizza') steps.push(step('Dividi e forma i panetti','Dividi l’impasto nel numero di porzioni indicato. Forma ogni panetto portando i bordi sotto e facendo una leggera tensione sulla superficie. Disponili in una cassetta o contenitore coperto.','Non strappare la pasta e non schiacciare tutto il gas. La superficie deve essere liscia, ma non tirata fino a lacerarsi.'));
-                else if(mode==='teglia') steps.push(step('Trasferisci nella teglia','Ungi la teglia. Rovescia l’impasto con delicatezza e allargalo con i polpastrelli senza forzare gli angoli. Se si ritira, copri e aspetta 15 minuti prima di continuare.','Non sgonfiare tutte le bolle: sono utili per ottenere un interno leggero.'));
-                else if(mode==='focaccia') steps.push(step('Stendi e prepara la focaccia','Ungi bene la teglia, trasferisci l’impasto e allargalo delicatamente. Copri e lascia rilassare; poi completa la stesura fino agli angoli.','Per una focaccia alta non tirare l’impasto con forza: lascia che si rilassi e si allarghi gradualmente.'));
-                else steps.push(step('Preforma e forma il pane','Rovescia l’impasto sul piano appena infarinato. Preforma senza schiacciarlo, attendi 15–20 minuti, poi forma una pagnotta o un filone creando tensione sulla superficie. Metti nel cestino infarinato con la chiusura verso l’alto.','Se l’impasto si allarga subito e non tiene la forma, maneggialo con delicatezza e riduci il tempo fuori dal contenitore.'));
-                steps.push(step(mode==='pizza'?'Ultima lievitazione dei panetti':mode==='pane'?'Ultima lievitazione nel cestino':'Lievitazione finale in teglia','Copri e lascia completare la lievitazione. Cerca un impasto gonfio e leggero al tatto. Con un dito infarinato premi appena: se l’impronta torna subito indietro manca ancora tempo; se torna lentamente è vicino al punto; se resta affossata e l’impasto cede, cuoci subito.','Il test del dito è indicativo: con impasti molto idratati o molto freddi conta anche la tenuta della forma.'));
-                if(mode==='pizza') steps.push(step('Stendi e cuoci','Scalda al massimo il forno e la pietra/steel per almeno 40–60 minuti. Spolvera il piano con poca semola, capovolgi il panetto e allargalo dal centro verso l’esterno lasciando il bordo più gonfio. Condisci e inforna.','In forno domestico la cottura è più lunga rispetto a un forno pizza: evita di caricare troppo la pizza di ingredienti umidi.'));
-                else if(mode==='teglia') steps.push(step('Condisci e cuoci','Scalda il forno statico al massimo (in genere 240–250°C). Quando la base è ben distesa e gonfia, aggiungi il condimento previsto e cuoci sul ripiano basso finché il fondo è dorato; completa la cottura più in alto se serve.','Se usi mozzarella, scolala bene e aggiungila nella parte finale per non bagnare la base.'));
-                else if(mode==='focaccia') steps.push(step('Condisci e cuoci','Scalda il forno statico a circa 220–230°C. Ungi la superficie, fai i classici buchi con i polpastrelli e distribuisci salamoia o condimento scelto. Cuoci finché superficie e fondo sono ben dorati.','Se vuoi una focaccia morbida, non prolungare la cottura oltre il necessario. Fai attenzione soprattutto al fondo.'));
-                else {
-                    const method=document.getElementById('breadCookingSelect')?.value||'pietra';
-                    const bake=method==='pentola'?'Scalda la pentola in ghisa con coperchio a 240–250°C per circa 40 minuti. Incidi il pane, trasferiscilo nella pentola calda e cuoci circa 20 minuti con coperchio; poi 20–25 minuti senza coperchio a 200–210°C.':'Scalda pietra e forno a 240–250°C per almeno 45 minuti. Incidi il pane, inforna con vapore per circa 20 minuti, poi togli il vapore e termina a 200–210°C per altri 20–25 minuti.';
-                    steps.push(step('Incidi e cuoci il pane',bake,'Il pane è cotto quando la crosta è ben colorita e la base suona vuota battendola. Se hai una sonda, il cuore dovrebbe raggiungere circa 96–98°C.'));
+            let steps = [];
+
+            if (lang === 'it') {
+                steps.push(step('Pesa gli ingredienti', 'Prepara e pesa tutto quello che trovi nell’elenco qui sotto. Tieni l’acqua separata: la aggiungerai durante l’impasto.'));
+                const mix = mode==='pizza'
+                    ? (yeast==='madre'
+                        ? 'Metti la farina nella ciotola. Aggiungi il lievito madre rinfrescato e una parte dell’acqua. Mescola e poi impasta; incorpora il resto dell’acqua poco alla volta. Aggiungi il sale verso la fine. Lavora fino a ottenere una massa uniforme, elastica e non più grumosa. Se usi una planetaria, resta a velocità bassa e fermati se l’impasto si scalda.'
+                        : 'Metti la farina nella ciotola. Sciogli il lievito nell’acqua, versala poco alla volta e mescola fino a non vedere più farina asciutta. Aggiungi il sale e impasta finché la massa diventa uniforme, elastica e si stacca in buona parte dalla ciotola. Non aggiungere farina sul piano per correggere un impasto ancora appiccicoso: concedigli un breve riposo.')
+                    : mode==='teglia'
+                    ? 'Versa farina e lievito nella ciotola e aggiungi circa tre quarti dell’acqua. Mescola fino a idratare tutta la farina. Aggiungi il sale, poi incorpora l’acqua rimasta in 3–4 aggiunte, aspettando che ogni dose venga assorbita. Unisci l’olio per ultimo, poco alla volta. L’impasto sarà morbido e appiccicoso: non correggerlo aggiungendo farina.'
+                    : mode==='focaccia'
+                    ? 'Mescola farina, lievito e quasi tutta l’acqua fino a non lasciare parti asciutte. Aggiungi il sale e poi l’acqua rimasta poco alla volta. Incorpora l’olio per ultimo, in più riprese, lavorando finché non resta olio libero nella ciotola. L’impasto deve rimanere morbido: usa una spatola o le mani appena unte.'
+                    : 'Metti farina, lievito e quasi tutta l’acqua nella ciotola. Mescola fino a idratare tutta la farina e lascia riposare 20–30 minuti. Aggiungi il sale e l’acqua tenuta da parte poco alla volta. Impasta finché la massa è omogenea; non cercare di renderla perfettamente liscia a forza, perché le pieghe completeranno lo sviluppo.';
+                steps.push(step('Impasta', mix));
+
+                if (mode==='pizza') {
+                    steps.push(step('Fai riposare l’impasto', 'Raccogli l’impasto a palla nella ciotola, coprilo e lascialo riposare 20 minuti. Se dopo il riposo è ancora molto irregolare, fai qualche piega semplice: tira un lembo verso l’alto senza strapparlo e ripiegalo al centro; gira la ciotola e ripeti una volta per lato. Copri di nuovo.'));
+                } else if (mode==='teglia') {
+                    steps.push(step('Fai 3 giri di pieghe', 'Con le mani bagnate o leggermente unte, afferra un lato dell’impasto, sollevalo finché senti resistenza e ripiegalo al centro. Ruota la ciotola e ripeti sui quattro lati: questo è un giro. Copri e lascia riposare 20–25 minuti. Ripeti fino a completare 3 giri, sempre con il riposo tra un giro e l’altro. L’impasto diventerà più raccolto e sostenuto; non tirarlo fino a strapparlo.'));
+                } else if (mode==='focaccia') {
+                    steps.push(step('Rinforza con 2 giri di pieghe', 'Ungi appena le mani. Solleva un lato dell’impasto dal centro verso l’esterno, allungalo delicatamente e ripiegalo sopra il centro. Ruota la ciotola e ripeti sui quattro lati. Copri e lascia riposare 20 minuti; poi ripeti un secondo giro. Se l’impasto è già elastico e tende a strapparsi, interrompi le pieghe e lascialo riposare.'));
+                } else if (mode==='pane') {
+                    steps.push(step('Lascia riposare', 'Raccogli l’impasto nella ciotola senza lavorarlo ancora. Copri e lascia riposare 20–30 minuti: la farina assorbe l’acqua e l’impasto diventa più facile da lavorare.'));
+                    steps.push(step('Fai 3 giri di pieghe', 'Bagna appena le mani. Lascia l’impasto nella ciotola: infila le dita sotto un lato, sollevalo lentamente finché si allunga senza strapparsi e ripiegalo sopra il centro. Ruota la ciotola di 90° e ripeti sugli altri tre lati: hai completato un giro. Copri e lascia riposare 30 minuti. Ripeti fino a completare 3 giri, con 30 minuti di pausa tra un giro e l’altro. A ogni giro l’impasto dovrebbe diventare più raccolto e sostenuto. Se oppone molta resistenza o rischia di strapparsi, fermati e lascialo riposare: non forzarlo e non aggiungere farina.'));
                 }
-                steps.push(step(mode==='pane'?'Raffredda prima di tagliare':'Riposa e servi',mode==='pane'?'Trasferisci il pane su una griglia e lascialo raffreddare completamente, idealmente almeno 1–2 ore per una pagnotta.':'Attendi qualche minuto prima di tagliare o servire. Per la pizza in teglia e la focaccia, usa una griglia se vuoi mantenere il fondo asciutto.','Non tagliare il pane caldo: la mollica deve stabilizzarsi durante il raffreddamento.'));
+
+                const breadFermentation = mode==='pane'
+                    ? (fridge>0
+                        ? `Copri il contenitore. Il tempo a temperatura ambiente previsto (${formatHumanDuration(room)} a ${temp}°C) comprende anche il riposo iniziale e i 3 giri di pieghe già fatti: non ricominciare il conteggio. Dopo le pieghe lascia l’impasto coperto fino a completare il tempo ambiente previsto, poi trasferiscilo in frigorifero per ${formatHumanDuration(fridge)}.`
+                        : `Copri la ciotola. Il tempo di lievitazione previsto è ${formatHumanDuration(room)} a ${temp}°C complessivi e comprende anche il riposo iniziale e i 3 giri di pieghe già fatti: non aggiungere di nuovo quel tempo. Dopo le pieghe lascia lievitare fino a completare il tempo previsto.`)
+                    : (fridge>0
+                        ? `Copri il contenitore. Lascia l’impasto ${formatHumanDuration(room)} a ${temp}°C, poi trasferiscilo in frigorifero per ${formatHumanDuration(fridge)}. Quando termina il tempo in frigo, passa alla fase successiva.`
+                        : `Copri la ciotola e lascia lievitare a ${temp}°C per il tempo previsto: ${formatHumanDuration(room)}. Poi passa alla fase successiva.`);
+                steps.push(step(fridge>0 ? 'Metti a lievitare' : 'Lascia lievitare', breadFermentation, plan));
+
+                if (mode==='pizza') {
+                    steps.push(step('Fai lo staglio e forma i panetti', `Rovescia l’impasto sul piano appena spolverato di farina. Dividilo in ${ballCount} porzioni da ${fmt(ballWeight,0)} g ciascuna. Per ogni porzione porta i lembi verso il centro, poi gira il pezzo con la chiusura sotto. Appoggia le mani a coppa ai lati e trascina la pallina verso di te con movimenti brevi, ruotandola: la superficie deve tendersi e diventare liscia, senza lacerarsi. Sistema i panetti in un contenitore leggermente infarinato o unto, distanziati, con la chiusura sotto. Copri bene.`));
+                    steps.push(step('Completa la lievitazione dei panetti', 'Tieni i panetti coperti e al riparo da correnti d’aria. Sono pronti quando sono visibilmente aumentati di volume, morbidi e si allargano leggermente se sollevi il contenitore. Se sono ancora tesi e tornano subito indietro quando li tocchi, attendi; se si afflosciano e perdono forma, stendili e cuocili senza aspettare oltre.'));
+                    steps.push(step('Stendi e cuoci', 'Preriscalda il forno al massimo per almeno 40 minuti con pietra o acciaio già posizionati, se li utilizzi. Spolvera il piano con poca semola. Appoggia il panetto e premi dal centro verso l’esterno con i polpastrelli, spingendo l’aria verso il bordo; lascia il cornicione intatto. Solleva e allarga delicatamente senza schiacciare il bordo. Trasferisci sulla pala, condisci senza esagerare con il pomodoro o l’umidità e inforna subito. Cuoci finché il bordo è gonfio e colorito e la base è cotta.'));
+                } else if (mode==='teglia') {
+                    steps.push(step('Trasferisci l’impasto in teglia', 'Ungi bene il fondo e gli angoli della teglia. Versa l’impasto senza strapparlo; ungiti le dita e allargalo delicatamente dal centro verso i bordi. Se si ritira o oppone resistenza, copri e aspetta 15–20 minuti, poi completa l’allargamento. Non schiacciare le bolle e non forzarlo fino agli angoli.'));
+                    steps.push(step('Completa la lievitazione in teglia', 'Copri la teglia e lascia gonfiare l’impasto finché appare soffice, con bolle visibili sotto la superficie e arriva vicino ai bordi. Se la superficie è ancora tesa e compatta, attendi. Evita di spostare o premere la teglia durante questa fase.'));
+                    steps.push(step('Condisci e cuoci', 'Aggiungi il condimento. Cuoci in forno già caldo a 240–250°C, sul ripiano basso, finché il fondo è dorato. Se serve, sposta più in alto per completare.'));
+                } else if (mode==='focaccia') {
+                    steps.push(step('Sistema l’impasto nella teglia', 'Ungi generosamente fondo e bordi. Rovescia l’impasto nella teglia e giralo una volta per ungerne entrambi i lati. Allargalo con i polpastrelli senza sgonfiarlo. Se torna indietro, copri e aspetta 15 minuti prima di continuare. Lascia uno spessore uniforme.'));
+                    steps.push(step('Fai lievitare in teglia', 'Copri e lascia riposare finché la focaccia è ben gonfia, soffice e mostra bolle d’aria. La superficie deve tremolare leggermente se muovi piano la teglia. Non fare ancora i buchi: li farai subito prima di condire e infornare.'));
+                    steps.push(step('Condisci e cuoci', 'Prepara una salamoia mescolando acqua, olio e il sale previsto per la superficie, se indicato dalla ricetta. Versa o spennella sulla focaccia. Ungi i polpastrelli e affonda le dita fino quasi al fondo, formando fossette regolari senza strappare l’impasto. Aggiungi rosmarino o altri condimenti. Cuoci in forno già caldo a 220–230°C, finché la superficie è dorata e il fondo è ben cotto; se resta pallido, sposta la teglia più in basso per gli ultimi minuti.'));
+                } else {
+                    const loafDescription = ballCount > 1 ? `${ballCount} pezzi da circa ${fmt(ballWeight,0)} g ciascuno` : (ballWeight > 0 ? `un pezzo da circa ${fmt(ballWeight,0)} g` : 'il pezzo intero');
+                    steps.push(step('Dividi e preforma', `Rovescia l’impasto sul piano appena infarinato, senza schiacciarlo. Dividilo in ${loafDescription}. Per ogni pezzo porta i lembi verso il centro, uno alla volta, fino a ottenere una palla grezza. Girala con la chiusura sotto e lasciala riposare sul piano, coperta, per 20 minuti: questo riposo evita che l’impasto si ritiri quando lo formi.`));
+                    steps.push(step('Dai forma alla pagnotta', 'Per una pagnotta ovale: gira il pezzo con la chiusura verso l’alto e allargalo delicatamente in un rettangolo spesso. Porta il lato superiore al centro e premi per fissarlo; porta i due angoli superiori verso il centro; ripiega il bordo superiore verso di te e sigilla con le dita. Ripeti la piega fino ad arrivare al bordo inferiore, poi chiudi bene la giuntura pizzicandola. Per una pagnotta rotonda, porta invece tutti i lembi verso il centro e sigilla. Gira con la chiusura sotto; con le mani a coppa trascina la pasta verso di te per 2–3 movimenti brevi, ruotandola, così la superficie si tende. Fermati prima che la pelle si laceri.'));
+                    steps.push(step('Metti nel cestino e fai lievitare', 'Spolvera generosamente il cestino con farina di riso (oppure infarinalo molto bene). Sistema la pagnotta con la chiusura verso l’alto: in cottura sarà sotto. Copri senza schiacciare e lascia lievitare. È pronta quando è visibilmente più gonfia e, premendo delicatamente un fianco con un dito infarinato per circa 1 cm, l’impronta risale lentamente e non scompare del tutto. Se torna subito, attendi ancora; se resta completamente e la pasta si affloscia, è al limite: inforna subito. Accendi il forno con almeno 40–45 minuti di anticipo.'));
+                    const method=document.getElementById('breadCookingSelect')?.value||'pietra';
+                    const prep=method==='pentola'
+                        ? 'Scalda il forno a 240–250°C con la pentola e il coperchio dentro per almeno 40–45 minuti. Ritaglia un foglio di carta forno. Rovescia delicatamente il pane dal cestino sulla carta, così la chiusura resta sotto. Con una lametta o un coltello molto affilato fai un taglio deciso sulla superficie, profondo circa 1 cm, inclinando la lama. Estrai la pentola calda con attenzione, trasferisci il pane dentro usando la carta e copri subito.'
+                        : 'Scalda forno e pietra (o acciaio) a 240–250°C per almeno 40–45 minuti. Prepara anche una teglia metallica vuota sul ripiano basso per creare vapore. Rovescia delicatamente il pane dal cestino su carta forno, con la chiusura sotto. Con una lametta o un coltello molto affilato fai un taglio deciso sulla superficie, profondo circa 1 cm, inclinando la lama.';
+                    steps.push(step('Prepara il forno e incidi', prep));
+                    const bake=method==='pentola'
+                        ? 'Inforna nella pentola calda e cuoci 20 minuti a 240–250°C con il coperchio. Togli il coperchio, abbassa a 210°C e cuoci altri 20–25 minuti, finché la crosta è ben colorita. Se scurisce troppo, abbassa leggermente la temperatura.'
+                        : 'Inforna il pane sulla pietra o sull’acciaio. Versa con cautela poca acqua bollente nella teglia metallica già calda per creare vapore, senza versarla sul vetro del forno. Chiudi subito e cuoci 20 minuti a 240–250°C. Apri brevemente per far uscire il vapore, rimuovi la teglia se possibile, abbassa a 210°C e cuoci altri 20–25 minuti, finché la crosta è ben dorata.';
+                    steps.push(step('Cuoci il pane', bake));
+                    steps.push(step('Fai raffreddare', 'Sposta subito il pane su una griglia. Lascialo raffreddare completamente, almeno 2 ore per una pagnotta media: tagliarlo caldo rende la mollica umida e gommosa.'));
+                }
             } else {
-                // English/Russian fallback remains structured and recipe-specific.
                 const en = lang==='en';
-                steps=[step(en?'Weigh ingredients':'Подготовьте ингредиенты',en?`Weigh every ingredient shown in the recipe. Selected leaven: ${yeastName}. Hydration ${hydration}%, salt ${c.saltPct}%.`:`Взвесьте все ингредиенты по рецепту. Разрыхлитель: ${yeastName}. Влажность ${hydration}%, соль ${c.saltPct}%.`,en?'Keep the scale nearby and do not add extra flour at the start.':'Не добавляйте лишнюю муку в начале.'),step(en?'Mix the dough':'Замесите тесто',en?(mode==='pizza'?'Mix flour, yeast and most of the water. Add remaining water gradually and salt near the end.':'Mix flour, leaven and most water. Add the rest gradually, then salt and oil if included.'):'Смешайте муку, закваску или дрожжи и большую часть воды. Постепенно добавьте остаток, затем соль и масло, если они есть.',en?'With high hydration use a scraper or wet hands.':'При высокой влажности используйте скребок или влажные руки.'),step(en?'Bulk fermentation':'Основное брожение',en?`Keep covered for the planned ${plan}. Watch for a lighter, expanded dough rather than relying only on the clock.`:`Накройте и выдерживайте по плану ${plan}. Следите за увеличением объёма и воздушностью.`,en?'If it is still dense, allow more time; if it is slack and collapsing, move on.':'Если тесто плотное, дайте ему больше времени; если оседает, переходите дальше.'),step(en?'Shape for this recipe':'Сформуйте тесто',en?(mode==='pizza'?'Divide into dough balls and create a smooth, lightly tensioned surface.':mode==='pane'?'Pre-shape, rest 15–20 minutes, then shape a loaf and place seam-up in a floured basket.':'Transfer gently to an oiled tray and stretch gradually; rest if it springs back.'):'Сформуйте тесто в соответствии с выбранным изделием.',en?'Handle gently to preserve the gas inside.':'Обращайтесь бережно, сохраняя воздух.'),step(en?'Final proof':'Окончательная расстойка',en?'Cover until puffy and light. A gentle finger press should return slowly; if the dough collapses, bake now.':'Накройте и дождитесь пышности. После лёгкого нажатия след должен медленно выравниваться.',en?'The dough condition matters more than an exact minute.':'Состояние теста важнее точного времени.'),step(en?'Bake':'Выпекайте',en?(mode==='pizza'?'Preheat stone or steel at maximum for 40–60 minutes. Stretch gently, top lightly and bake.':mode==='teglia'?'Bake in a fully preheated 240–250°C oven until the base is golden; finish higher if needed.':mode==='focaccia'?'Dimple with oiled fingertips and bake at about 220–230°C until golden.':'Bake in a preheated Dutch oven or on a stone with steam; finish uncovered until deeply browned.'):'Хорошо разогрейте духовку и выпекайте до готовности.',en?'Use colour and structure as cues, not time alone.':'Ориентируйтесь на цвет и структуру, а не только на время.'),step(en?'Cool and serve':'Остудите',en?'Cool bread fully on a rack before slicing; let pizza and focaccia rest briefly.':'Полностью остудите хлеб на решётке; пицце и фокачче дайте немного постоять.',en?'The crumb continues to set as it cools.':'Мякиш стабилизируется при остывании.')];
+                const t = en ? {
+                    weigh:['Weigh the ingredients','Weigh everything in the list below. Keep the water ready to add during mixing.'],
+                    mix:['Mix the dough', mode==='pizza'?'Mix flour, leaven and water. Add salt and knead until smooth.':'Mix flour, leaven and most of the water. Add the rest gradually, then salt and oil if included.'],
+                    ferment:['Let it rise',`Cover and leave for ${plan}. Then continue to the next step.`],
+                    shape:['Shape the dough',mode==='pizza'?`Divide into ${ballCount} balls of ${fmt(ballWeight,0)} g each. Shape them into smooth balls, bringing the edges underneath, then cover.`:mode==='pane'?'Shape a loaf and place it seam-up in a floured basket.':'Move to an oiled tray and stretch gently.'],
+                    bake:['Bake',mode==='focaccia'?'Add dimples and toppings, then bake at 220–230°C until golden.':mode==='teglia'?'Add toppings and bake at 240–250°C until the base is golden.':mode==='pizza'?'Stretch, top and bake in a fully preheated oven.':'Score and bake in a preheated oven.']
+                } : {
+                    weigh:['Взвесьте ингредиенты','Взвесьте всё по списку ниже. Воду добавляйте во время замеса.'],
+                    mix:['Замесите тесто','Смешайте муку, закваску или дрожжи и воду. Добавьте соль и замесите тесто.'],
+                    ferment:['Оставьте подниматься',`Накройте и оставьте на ${plan}. Затем переходите дальше.`],
+                    shape:['Сформуйте тесто',mode==='pizza'?`Разделите тесто на ${ballCount} шариков по ${fmt(ballWeight,0)} г. Сформуйте гладкие шарики, подворачивая края вниз, и накройте.`:'Сформуйте тесто для выбранного изделия и накройте.'],
+                    bake:['Выпекайте','Добавьте начинку или надрежьте хлеб и выпекайте в разогретой духовке до готовности.']
+                };
+                steps=[step(...t.weigh),step(...t.mix)];
+                if(mode==='teglia'||mode==='focaccia') steps.push(step(en?'Fold the dough':'Сложите тесто',en?'Rest 20 minutes. Fold all four sides toward the centre. Repeat 1–2 times.':'Оставьте на 20 минут. Сложите четыре стороны к центру. Повторите 1–2 раза.'));
+                steps.push(step(...t.ferment, plan));
+                steps.push(step(...t.shape));
+                if(mode!=='pane') steps.push(step(en?'Final rise':'Окончательная расстойка',en?'Cover until puffy.':'Накройте и дождитесь увеличения объёма.'));
+                steps.push(step(...t.bake));
+                if(mode==='pane') steps.push(step(en?'Cool completely':'Полностью остудите',en?'Cool on a rack before slicing.':'Остудите на решётке перед нарезкой.'));
             }
             return {name:names[mode],steps};
         }
@@ -1788,7 +1841,7 @@
                     if (amountMatch) add(line.includes('LM:') ? (line.toLowerCase().includes('semiliquido') ? 'Lievito madre semiliquido' : 'Lievito madre') : line.split(':')[0], amountMatch[1]);
                 }
             }
-            const heading = currentLang === 'it' ? 'Da pesare' : currentLang === 'ru' ? 'Отмерьте ингредиенты' : 'Ingredients to weigh';
+            const heading = currentLang === 'it' ? 'Ingredienti della ricetta' : currentLang === 'ru' ? 'Ингредиенты рецепта' : 'Recipe ingredients';
             if (!ingredients.length) return `<p class="text-sm text-slate-500">${heading}: ${currentLang==='it'?'ricalcola la ricetta per visualizzare le quantità.':'recalculate the recipe to show quantities.'}</p>`;
             return `<p class="text-sm font-extrabold uppercase tracking-wide text-slate-500 mb-1">${heading}</p>` + ingredients.map(item => `<div class="guided-ingredient"><span class="guided-ingredient-name">${escapeHtml(item.name)}</span><span class="guided-ingredient-amount">${escapeHtml(item.amount)}</span></div>`).join('');
         }
@@ -1799,18 +1852,15 @@
             const step = guidedSteps[guidedStepIndex];
             const total = guidedSteps.length;
             const labels = {
-                it:{phase:'FASE',progress:'Passaggio',prev:'Indietro',next:'Avanti',done:'Fine',mode:'Preparazione guidata'},
-                en:{phase:'STEP',progress:'Step',prev:'Back',next:'Next',done:'Finish',mode:'Guided preparation'},
-                ru:{phase:'ЭТАП',progress:'Шаг',prev:'Назад',next:'Далее',done:'Готово',mode:'Пошаговое приготовление'}
+                it:{progress:'Fase',prev:'Indietro',next:'Avanti',done:'Fine',mode:'Preparazione'},
+                en:{progress:'Step',prev:'Back',next:'Next',done:'Finish',mode:'Preparation'},
+                ru:{progress:'Этап',prev:'Назад',next:'Далее',done:'Готово',mode:'Приготовление'}
             }[currentLang];
             document.getElementById('guidedModeLabel').innerText = `${labels.mode} · ${buildGuidedSteps().name}`;
             document.getElementById('guidedProgress').innerText = `${labels.progress} ${guidedStepIndex + 1} ${currentLang==='it'?'di':currentLang==='ru'?'из':'of'} ${total}`;
             document.getElementById('guidedProgressBar').style.width = `${((guidedStepIndex + 1) / total) * 100}%`;
-            document.getElementById('guidedStepKicker').innerText = `${labels.phase} ${guidedStepIndex + 1}`;
             document.getElementById('guidedStepTitle').innerText = step.title;
             document.getElementById('guidedStepBody').innerText = step.body;
-            const summary = document.getElementById('guidedRecipeSummary');
-            if (summary) summary.innerText = `${buildGuidedSteps().name} · ${fmt(lastCalculation?.totalDough || 0,0)} g · ${lastCalculation?.hydration || 0}% idratazione · ${lastCalculation?.saltPct || 0}% sale`;
             const timing = document.getElementById('guidedTiming');
             if (timing) { timing.hidden = !step.timing; timing.innerText = step.timing || ''; }
             document.querySelector('.guided-step-card')?.scrollTo({top:0,behavior:'instant'});
@@ -1819,105 +1869,13 @@
                 ingredientBox.hidden = guidedStepIndex !== 0;
                 ingredientBox.innerHTML = guidedStepIndex === 0 ? buildGuidedIngredientList() : '';
             }
-            document.getElementById('guidedStepTip').innerText = step.tip;
             document.getElementById('guidedPrev').innerText = labels.prev;
             document.getElementById('guidedPrev').disabled = guidedStepIndex === 0;
             document.getElementById('guidedNext').innerText = guidedStepIndex === total - 1 ? labels.done : labels.next;
-            if (guidedVoiceEnabled) speakGuidedStep(false);
-        }
-
-        function guidedVoiceStatus(message) {
-            const el = document.getElementById('guidedVoiceStatus');
-            if (el) el.innerText = message;
-        }
-
-        function guidedVoiceLanguage() {
-            return currentLang === 'en' ? 'en-US' : currentLang === 'ru' ? 'ru-RU' : 'it-IT';
-        }
-
-        function speakGuidedStep(fromButton = false) {
-            if (!guidedSteps.length || !('speechSynthesis' in window)) {
-                guidedVoiceStatus(currentLang==='it' ? 'La lettura vocale non è supportata da questo browser.' : 'Speech playback is not supported by this browser.');
-                return;
-            }
-            const step = guidedSteps[guidedStepIndex];
-            if (guidedRecognition) { try { guidedRecognition.stop(); } catch (_) {} }
-            window.speechSynthesis.cancel();
-            const text = `${step.title}. ${step.body}. ${step.tip}`;
-            const utterance = new SpeechSynthesisUtterance(text);
-            utterance.lang = guidedVoiceLanguage();
-            utterance.rate = 0.94;
-            utterance.onend = () => { if (guidedVoiceEnabled) startGuidedRecognition(); };
-            utterance.onerror = () => { if (guidedVoiceEnabled) startGuidedRecognition(); };
-            window.speechSynthesis.speak(utterance);
-            if (fromButton) guidedVoiceStatus(currentLang==='it' ? 'Sto leggendo il passaggio.' : 'Reading this step aloud.');
-        }
-
-        function startGuidedRecognition() {
-            if (!guidedVoiceEnabled || document.getElementById('guidedOverlay')?.hidden) return;
-            const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-            if (!SR) {
-                guidedVoiceStatus(currentLang==='it' ? 'Comandi vocali non supportati. Puoi comunque usare “Leggi passaggio” e i pulsanti.' : 'Voice commands are not supported. Use Read aloud and the buttons instead.');
-                guidedVoiceEnabled = false;
-                return;
-            }
-            if (!guidedRecognition) {
-                guidedRecognition = new SR();
-                guidedRecognition.continuous = true;
-                guidedRecognition.interimResults = false;
-                guidedRecognition.onresult = event => {
-                    const result = event.results[event.results.length - 1];
-                    const command = (result?.[0]?.transcript || '').toLocaleLowerCase();
-                    if (/avanti|prossimo|successivo|next|continue|далее|впер[её]д/.test(command)) moveGuidedStep(1);
-                    else if (/indietro|precedente|back|назад/.test(command)) moveGuidedStep(-1);
-                    else if (/ripeti|ripetere|repeat|ещ[её] раз/.test(command)) speakGuidedStep(false);
-                    else if (/chiudi|esci|close|закрыть/.test(command)) closeGuidedMode();
-                    else if (/pausa|stop|ferma|silenzio|pause/.test(command)) { window.speechSynthesis.cancel(); guidedVoiceStatus(currentLang==='it' ? 'Lettura in pausa. Di’ “ripeti” o “avanti”.' : 'Paused. Say “repeat” or “next”.'); }
-                };
-                guidedRecognition.onerror = event => {
-                    if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
-                        guidedVoiceStatus(currentLang==='it' ? 'Permesso microfono negato: abilitalo nelle autorizzazioni del browser.' : 'Microphone permission denied. Enable it in browser settings.');
-                        guidedVoiceEnabled = false;
-                        updateGuidedVoiceButton();
-                    }
-                };
-                guidedRecognition.onend = () => {
-                    if (guidedVoiceEnabled && !window.speechSynthesis.speaking && !document.getElementById('guidedOverlay')?.hidden) {
-                        setTimeout(() => { if (guidedVoiceEnabled) { try { guidedRecognition.start(); } catch (_) {} } }, 350);
-                    }
-                };
-            }
-            try { guidedRecognition.lang = guidedVoiceLanguage(); guidedRecognition.start(); } catch (_) {}
-            guidedVoiceStatus(currentLang==='it' ? 'Ascolto attivo. Di’ “avanti”, “indietro”, “ripeti” o “chiudi”.' : 'Listening. Say “next”, “back”, “repeat” or “close”.');
-        }
-
-        function updateGuidedVoiceButton() {
-            const button = document.getElementById('guidedVoiceToggle');
-            if (!button) return;
-            button.innerHTML = guidedVoiceEnabled ? '<i class="ph-fill ph-microphone text-lg"></i><span>Voce attiva</span>' : '<i class="ph-fill ph-microphone text-lg"></i><span>Attiva voce</span>';
-            button.className = `guided-voice-btn flex items-center justify-center gap-2 ${guidedVoiceEnabled ? 'bg-emerald-700 text-white' : 'bg-slate-900 text-white'}`;
-        }
-
-        function toggleGuidedVoice() {
-            const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-            if (!SR) {
-                guidedVoiceStatus(currentLang==='it' ? 'Questo browser non supporta i comandi vocali. Usa i pulsanti oppure la lettura vocale.' : 'This browser does not support voice commands. Use the buttons or read aloud.');
-                return;
-            }
-            guidedVoiceEnabled = !guidedVoiceEnabled;
-            updateGuidedVoiceButton();
-            if (guidedVoiceEnabled) {
-                startGuidedRecognition();
-                speakGuidedStep(false);
-            } else {
-                if (guidedRecognition) { try { guidedRecognition.stop(); } catch (_) {} }
-                if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-                guidedVoiceStatus(currentLang==='it' ? 'Comandi vocali disattivati.' : 'Voice commands disabled.');
-            }
         }
 
         async function requestScreenWakeLock() {
-            const status = document.getElementById('guidedWakeStatus');
+            const status = null;
             if (!('wakeLock' in navigator)) {
                 if (status) status.innerText = currentLang==='it' ? 'Il browser non supporta il blocco schermo: imposta manualmente lo spegnimento automatico su un tempo più lungo.' : currentLang==='ru' ? 'Браузер не поддерживает блокировку экрана: увеличьте время автоматического отключения вручную.' : 'This browser does not support screen wake lock. Increase your screen timeout manually.';
                 return;
@@ -1940,7 +1898,6 @@
             document.getElementById('guidedOverlay').hidden = false;
             document.body.style.overflow = 'hidden';
             renderGuidedStep();
-            updateGuidedVoiceButton();
             await requestScreenWakeLock();
         }
 
@@ -1956,10 +1913,6 @@
         async function closeGuidedMode() {
             document.getElementById('guidedOverlay').hidden = true;
             document.body.style.overflow = '';
-            guidedVoiceEnabled = false;
-            if (guidedRecognition) { try { guidedRecognition.stop(); } catch (_) {} }
-            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-            updateGuidedVoiceButton();
             if (screenWakeLock) {
                 try { await screenWakeLock.release(); } catch (_) {}
                 screenWakeLock = null;
