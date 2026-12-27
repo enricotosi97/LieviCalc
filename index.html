@@ -90,8 +90,19 @@
     </header>
 
     <!-- Main Container -->
-    <main class="max-w-5xl mx-auto px-4 pt-5 space-y-6">
+    <main class="max-w-5xl mx-auto px-4 pt-4 space-y-6">
 
+        <!-- Selettore principale: impasto oppure gestione del lievito madre -->
+        <div class="grid grid-cols-2 gap-2 rounded-2xl bg-slate-100 p-1.5 border border-slate-200" role="tablist" aria-label="Sezione di LieviCalc">
+            <button id="tabDough" type="button" role="tab" aria-selected="true" aria-controls="doughModePanel" onclick="setMainTab('dough')" class="rounded-xl px-3 py-3 text-sm font-extrabold transition bg-white text-amber-800 shadow-sm">
+                <i class="ph-fill ph-bowl-food mr-1.5"></i>Modalità impasto
+            </button>
+            <button id="tabStarter" type="button" role="tab" aria-selected="false" aria-controls="starterCareSection" onclick="setMainTab('starter')" class="rounded-xl px-3 py-3 text-sm font-extrabold transition text-slate-600 hover:bg-white/70">
+                <i class="ph-fill ph-plant mr-1.5"></i>Lievito madre
+            </button>
+        </div>
+
+        <div id="doughModePanel" role="tabpanel" aria-labelledby="tabDough" class="space-y-6">
         <!-- Grid Layout -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <!-- Left Column: Inputs -->
@@ -354,155 +365,6 @@
             </div>
         </section>
 
-        <!-- Gestione del lievito madre: valutazione, avvio e mantenimento -->
-        <section id="starterCareSection" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-5">
-            <div class="space-y-1">
-                <p class="text-[10px] font-extrabold uppercase tracking-wider text-amber-700">Guida al lievito madre</p>
-                <h2 class="text-lg font-extrabold text-slate-900">Conosci, crea e cura il tuo lievito madre</h2>
-                <p class="text-sm text-slate-600 leading-relaxed">Impara a riconoscere quando è in forma, come avviarlo da farina e acqua e come mantenerlo nel tempo. Le indicazioni si basano soprattutto su crescita, profumo e regolarità, non soltanto sull'orologio.</p>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-                <div class="rounded-2xl border border-amber-200 bg-amber-50/50 p-4 space-y-3">
-                    <div>
-                        <h3 class="font-bold text-slate-900">1. Valuta il tuo lievito</h3>
-                        <p class="text-xs text-slate-600 mt-1">Compila le osservazioni dopo un rinfresco. Il risultato è un'indicazione pratica, non un'analisi microbiologica.</p>
-                    </div>
-                    <div>
-                        <label for="starterContamination" class="block text-xs font-semibold text-slate-700 mb-1">Vedi muffa, macchie rosa/arancioni o senti odore putrido?</label>
-                        <select id="starterContamination" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm">
-                            <option value="no">No, nessuno di questi segnali</option>
-                            <option value="yes">Sì, è presente almeno uno di questi segnali</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label for="starterRise" class="block text-xs font-semibold text-slate-700 mb-1">Quanto aumenta di volume dopo il rinfresco?</label>
-                        <select id="starterRise" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm">
-                            <option value="none">Quasi per niente</option>
-                            <option value="some">Aumenta, ma meno del doppio</option>
-                            <option value="double">Raddoppia</option>
-                            <option value="more">Più che raddoppia</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label for="starterPeak" class="block text-xs font-semibold text-slate-700 mb-1">Com'è la superficie in questo momento?</label>
-                        <select id="starterPeak" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm">
-                            <option value="rising">Convessa, sta ancora crescendo</option>
-                            <option value="peak">Alta, con superficie appena appiattita: è al picco</option>
-                            <option value="fallen">Si è abbassata: ha superato il picco</option>
-                            <option value="unknown">Non so riconoscerlo</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label for="starterSmell" class="block text-xs font-semibold text-slate-700 mb-1">Che odore ha?</label>
-                        <select id="starterSmell" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm">
-                            <option value="pleasant">Gradevolmente acidulo, lattico, fruttato o di yogurt</option>
-                            <option value="alcohol">Alcolico, pungente o simile all'acetone</option>
-                            <option value="bad">Sgradevole, marcio o putrido</option>
-                            <option value="none">Quasi nessun odore</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label for="starterConsistency" class="block text-xs font-semibold text-slate-700 mb-1">Quanti rinfreschi consecutivi hanno dato una crescita regolare?</label>
-                        <select id="starterConsistency" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm">
-                            <option value="0">Nessuno / non lo so</option>
-                            <option value="1">Uno</option>
-                            <option value="2">Due</option>
-                            <option value="3">Tre o più</option>
-                        </select>
-                    </div>
-                    <button type="button" onclick="assessStarter()" class="w-full px-4 py-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-extrabold">Valuta il lievito</button>
-                    <div id="starterAssessment" class="hidden rounded-xl border p-3 text-sm leading-relaxed" aria-live="polite"></div>
-                    <p class="text-[11px] leading-relaxed text-slate-500">Il test del galleggiamento non è decisivo: dipende anche da idratazione, bolle e manipolazione. Per capire se il lievito è pronto, osserva soprattutto se raddoppia in modo prevedibile dopo i rinfreschi e usalo vicino al picco.</p>
-                </div>
-
-                <div class="space-y-3">
-                    <div class="rounded-2xl border border-slate-200 p-4 space-y-2">
-                        <h3 class="font-bold text-slate-900">Come riconoscere un lievito in forma</h3>
-                        <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1.5">
-                            <li>Aumenta chiaramente di volume e presenta bolle diffuse, anche lungo le pareti del contenitore.</li>
-                            <li>La consistenza è aerata e spugnosa, non separata in strati anomali.</li>
-                            <li>Il profumo è pulito: lattico, acidulo, fruttato o leggermente di yogurt.</li>
-                            <li>Dopo rinfreschi simili, ripete una crescita simile con tempi abbastanza regolari.</li>
-                            <li>Per panificare, in genere si usa al massimo della crescita o appena prima che inizi a sgonfiarsi.</li>
-                        </ul>
-                    </div>
-                    <div class="rounded-2xl border border-rose-200 bg-rose-50 p-4 space-y-1.5">
-                        <h3 class="font-bold text-rose-900">Quando non va recuperato</h3>
-                        <p class="text-sm text-rose-900 leading-relaxed">Se compare muffa pelosa, colorazione rosa/arancione o un odore putrido, elimina tutto il lievito: non basta togliere la parte visibile e non assaggiarlo. Lava accuratamente il contenitore e riparti da un nuovo impasto.</p>
-                    </div>
-                    <div class="rounded-2xl border border-slate-200 p-4 space-y-1.5">
-                        <h3 class="font-bold text-slate-900">Segnali che spesso indicano fame</h3>
-                        <p class="text-sm text-slate-700 leading-relaxed">Uno strato di liquido, odore alcolico o simile all'acetone, oppure un lievito collassato dopo molte ore possono indicare che ha consumato il nutrimento. Se non ci sono muffe, macchie anomale o odori putridi, fai uno o più rinfreschi regolari e valuta se recupera vigore.</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="border-t border-slate-200 pt-5 space-y-4">
-                <div>
-                    <h3 class="text-lg font-extrabold text-slate-900">2. Crea il lievito madre da zero</h3>
-                    <p class="text-sm text-slate-600 mt-1">Metodo semplice con idratazione al 100%: stesso peso di farina e acqua. Servono un barattolo pulito, una bilancia, farina e acqua. Non aggiungere lievito di birra, zucchero o frutta.</p>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
-                        <p class="text-xs font-bold uppercase tracking-wide text-amber-700">Occorrente</p>
-                        <ul class="list-disc pl-5 mt-2 text-sm text-slate-700 space-y-1">
-                            <li>50 g di farina integrale di segale o frumento per iniziare.</li>
-                            <li>50 g di acqua potabile a temperatura ambiente.</li>
-                            <li>Barattolo capiente e coperchio appoggiato, non chiuso ermeticamente.</li>
-                            <li>Ambiente tiepido e stabile, idealmente circa 24–26°C.</li>
-                        </ul>
-                    </div>
-                    <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
-                        <p class="text-xs font-bold uppercase tracking-wide text-amber-700">Regola importante</p>
-                        <p class="text-sm text-slate-700 mt-2 leading-relaxed">Segna il livello del composto sul barattolo dopo ogni rinfresco. Così puoi vedere quanto cresce davvero. Usa sempre utensili puliti e non assaggiare mai l'impasto crudo: la farina non è un alimento pronto al consumo.</p>
-                    </div>
-                </div>
-                <div class="space-y-2">
-                    <details class="rounded-xl border border-slate-200 p-3" open>
-                        <summary class="font-bold text-sm text-slate-900 cursor-pointer">Giorno 1 — prepara il primo impasto</summary>
-                        <p class="text-sm text-slate-700 mt-2 leading-relaxed">Mescola 50 g di farina integrale con 50 g di acqua fino a non lasciare parti asciutte. Pulisci le pareti del barattolo, segna il livello, copri senza sigillare e lascia a 24–26°C per circa 24 ore.</p>
-                    </details>
-                    <details class="rounded-xl border border-slate-200 p-3">
-                        <summary class="font-bold text-sm text-slate-900 cursor-pointer">Giorni 2–3 — primi rinfreschi</summary>
-                        <p class="text-sm text-slate-700 mt-2 leading-relaxed">Tieni 50 g del composto e scarta il resto. Aggiungi 50 g di acqua e 50 g di farina, mescola bene e segna di nuovo il livello. Lascia riposare circa 24 ore. Se vedi una crescita molto rapida e poi il composto collassa ben prima delle 24 ore, anticipa il rinfresco successivo.</p>
-                    </details>
-                    <details class="rounded-xl border border-slate-200 p-3">
-                        <summary class="font-bold text-sm text-slate-900 cursor-pointer">Dal giorno 4 in poi — osserva e alimenta</summary>
-                        <p class="text-sm text-slate-700 mt-2 leading-relaxed">Ripeti il rinfresco mantenendo 50 g di lievito e aggiungendo 50 g di acqua + 50 g di farina. Continua ogni 24 ore finché il lievito è lento. Quando raggiunge il picco e collassa molto prima del rinfresco successivo, passa a rinfrescarlo ogni 12 ore. Nei primi giorni può gonfiarsi molto e poi fermarsi: è una fase possibile, non significa che sia già maturo.</p>
-                    </details>
-                    <details class="rounded-xl border border-slate-200 p-3">
-                        <summary class="font-bold text-sm text-slate-900 cursor-pointer">Quando è pronto per panificare?</summary>
-                        <p class="text-sm text-slate-700 mt-2 leading-relaxed">Non decidere in base al numero del giorno. Consideralo pronto quando, dopo rinfreschi regolari e a temperatura stabile, raddoppia in modo prevedibile in circa 6–8 ore con un rinfresco 1:1:1 (stesso peso di lievito, acqua e farina), mostra bolle diffuse e ha un profumo pulito. Cerca almeno 2–3 cicli consecutivi con comportamento simile. Possono servire 10–14 giorni o anche più: temperatura e farine cambiano molto i tempi.</p>
-                    </details>
-                </div>
-            </div>
-
-            <div class="border-t border-slate-200 pt-5 grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="space-y-2">
-                    <h3 class="font-bold text-slate-900">3. Mantienilo nel tempo</h3>
-                    <div class="rounded-xl border border-slate-200 p-3 space-y-1.5">
-                        <p class="text-sm font-bold text-amber-800">Se panifichi spesso</p>
-                        <p class="text-sm text-slate-700">Tienilo a temperatura ambiente e rinfrescalo quando raggiunge il picco o poco prima che collassi. In una cucina calda potrebbe richiedere rinfreschi più frequenti.</p>
-                    </div>
-                    <div class="rounded-xl border border-slate-200 p-3 space-y-1.5">
-                        <p class="text-sm font-bold text-amber-800">Se panifichi circa una volta a settimana</p>
-                        <p class="text-sm text-slate-700">Dopo il rinfresco, lascialo partire a temperatura ambiente e poi conservalo in frigorifero. Come punto di partenza, rinfrescalo ogni settimana. Prima di usarlo, riportalo a temperatura ambiente e fai 1–2 rinfreschi, finché torna a crescere con regolarità.</p>
-                    </div>
-                </div>
-                <div class="space-y-2">
-                    <h3 class="font-bold text-slate-900">4. Rinfresco semplice e recupero</h3>
-                    <div class="rounded-xl bg-amber-50 border border-amber-200 p-3">
-                        <p class="text-xs font-bold uppercase tracking-wide text-amber-800">Esempio pratico 1:2:2</p>
-                        <p class="text-sm text-slate-800 mt-1">20 g di lievito madre + 40 g di acqua + 40 g di farina.</p>
-                        <p class="text-xs text-slate-600 mt-1">Mescola acqua e lievito, poi incorpora la farina. Pulisci le pareti, segna il livello e lascia fermentare finché cresce. È un rapporto comodo per mantenere una piccola quantità; non è un tempo di maturazione garantito.</p>
-                    </div>
-                    <p class="text-sm text-slate-700 leading-relaxed">Se è sano ma debole dopo una lunga permanenza in frigo, ripeti il rinfresco 1:2:2 a temperatura ambiente per 2–3 cicli, regolando l'intervallo in base al picco. Se non riprende attività o compaiono segnali di contaminazione, non usarlo.</p>
-                </div>
-            </div>
-            <p class="text-[11px] text-slate-500 leading-relaxed">Nota: questa guida descrive un lievito madre liquido al 100% di idratazione. Una pasta madre solida o un lievito al 75% richiedono consistenze e gestione differenti. Non convertire le quantità senza ricalcolare l'acqua.</p>
-        </section>
-
         <!-- Saved Logs (Diario di Bordo) -->
         <section class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
             <div class="flex items-center justify-between">
@@ -516,6 +378,120 @@
                 Nessuna ricetta salvata. Clicca su "Salva nel Diario" per tenere traccia dei tuoi impasti.
             </div>
         </section>
+        </div> <!-- /doughModePanel -->
+
+        <!-- Area autonoma per la gestione del lievito madre -->
+        <section id="starterCareSection" role="tabpanel" aria-labelledby="tabStarter" hidden class="space-y-5">
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-amber-50 via-orange-50 to-stone-100 border border-amber-100 p-5 sm:p-7">
+                <div class="relative z-10 max-w-2xl">
+                    <p class="text-[10px] font-extrabold uppercase tracking-[.18em] text-amber-800">Il tuo lievito madre</p>
+                    <h2 class="mt-2 text-2xl sm:text-3xl font-black tracking-tight text-stone-900">Impara a conoscerlo. Prenditene cura.</h2>
+                    <p class="mt-2 text-sm sm:text-base leading-relaxed text-stone-700">Un percorso pratico per iniziare da zero oppure capire di cosa ha bisogno il lievito che hai già. Ti accompagniamo un passaggio alla volta.</p>
+                </div>
+                <div class="absolute -right-5 -bottom-10 opacity-[.10] text-amber-900" aria-hidden="true"><i class="ph-fill ph-plant text-[190px]"></i></div>
+            </div>
+
+            <div id="starterHome" class="space-y-4">
+                <div class="flex items-center justify-between gap-3">
+                    <div>
+                        <h3 class="text-lg font-extrabold text-slate-900">Da dove partiamo?</h3>
+                        <p class="text-sm text-slate-600 mt-0.5">Scegli la situazione in cui ti trovi adesso.</p>
+                    </div>
+                    <span class="hidden sm:inline-flex rounded-full bg-white border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-500">Percorso guidato</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <button type="button" onclick="openStarterFlow('create')" class="group text-left rounded-2xl border border-amber-200 bg-white p-5 sm:p-6 shadow-sm hover:shadow-md hover:border-amber-400 transition focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center"><i class="ph-fill ph-seedling text-2xl"></i></div>
+                            <i class="ph-bold ph-arrow-up-right text-xl text-amber-700 group-hover:translate-x-1 group-hover:-translate-y-1 transition"></i>
+                        </div>
+                        <h4 class="mt-4 text-lg font-extrabold text-slate-900">Voglio crearlo da zero</h4>
+                        <p class="mt-1.5 text-sm leading-relaxed text-slate-600">Partiamo da farina e acqua. Ti guiderò nei primi giorni e ti aiuterò a capire quando sarà davvero pronto.</p>
+                        <span class="inline-flex mt-4 text-xs font-bold text-amber-800">Inizia il percorso <i class="ph-bold ph-arrow-right ml-1"></i></span>
+                    </button>
+                    <button type="button" onclick="openStarterFlow('existing')" class="group text-left rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm hover:shadow-md hover:border-emerald-300 transition focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-800 flex items-center justify-center"><i class="ph-fill ph-jar text-2xl"></i></div>
+                            <i class="ph-bold ph-arrow-up-right text-xl text-emerald-700 group-hover:translate-x-1 group-hover:-translate-y-1 transition"></i>
+                        </div>
+                        <h4 class="mt-4 text-lg font-extrabold text-slate-900">Ho già un lievito madre</h4>
+                        <p class="mt-1.5 text-sm leading-relaxed text-slate-600">Vediamo come sta, se è pronto per panificare oppure se ha bisogno di un rinfresco o di recuperare forza.</p>
+                        <span class="inline-flex mt-4 text-xs font-bold text-emerald-800">Controlla il lievito <i class="ph-bold ph-arrow-right ml-1"></i></span>
+                    </button>
+                </div>
+                <div class="rounded-2xl bg-white border border-slate-200 p-4 sm:p-5 flex items-start gap-3">
+                    <div class="w-9 h-9 shrink-0 rounded-xl bg-slate-100 flex items-center justify-center text-slate-600"><i class="ph-fill ph-lightbulb text-lg"></i></div>
+                    <div><p class="text-sm font-bold text-slate-800">Una cosa importante</p><p class="mt-1 text-sm leading-relaxed text-slate-600">Il lievito madre non si giudica soltanto dall'età o da un test. Conta soprattutto come cresce dopo il rinfresco, come profuma e se ripete lo stesso comportamento nel tempo.</p></div>
+                </div>
+            </div>
+
+            <!-- Percorso di valutazione: una domanda per schermata -->
+            <div id="starterCheckFlow" hidden class="rounded-3xl bg-white border border-slate-200 shadow-sm overflow-hidden">
+                <div class="p-4 sm:p-6 border-b border-slate-100">
+                    <button type="button" onclick="showStarterHome()" class="text-xs font-bold text-slate-500 hover:text-slate-900"><i class="ph-bold ph-arrow-left mr-1"></i>Torna indietro</button>
+                    <div class="flex items-center justify-between mt-4 gap-3"><div><p class="text-[10px] uppercase tracking-wider font-extrabold text-emerald-700">Controllo del lievito</p><h3 class="text-xl font-extrabold text-slate-900 mt-1">Vediamo come sta</h3></div><span id="starterCheckCount" class="text-xs font-bold text-slate-500">1 di 5</span></div>
+                    <div class="mt-3 h-1.5 rounded-full bg-slate-100 overflow-hidden"><div id="starterCheckProgress" class="h-full rounded-full bg-emerald-500 transition-all" style="width:20%"></div></div>
+                </div>
+                <div class="p-4 sm:p-7 max-w-2xl mx-auto">
+                    <div id="starterCheckQuestion"></div>
+                    <div class="flex items-center justify-between gap-3 mt-7">
+                        <button id="starterCheckBack" type="button" onclick="moveStarterCheck(-1)" class="px-4 py-3 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100 disabled:opacity-30" disabled>Indietro</button>
+                        <button id="starterCheckNext" type="button" onclick="moveStarterCheck(1)" class="px-6 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-extrabold disabled:opacity-40" disabled>Continua</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="starterCheckResult" hidden class="space-y-4">
+                <div class="rounded-3xl bg-white border border-slate-200 p-5 sm:p-7 shadow-sm">
+                    <p class="text-[10px] uppercase tracking-wider font-extrabold text-emerald-700">Esito del controllo</p>
+                    <h3 class="text-xl font-extrabold text-slate-900 mt-1">Ecco cosa ci raccontano i segnali</h3>
+                    <div id="starterAssessment" class="mt-4 rounded-2xl border p-4 text-sm leading-relaxed" aria-live="polite"></div>
+                    <p class="mt-3 text-xs text-slate-500 leading-relaxed">È una valutazione orientativa basata sulle tue osservazioni, non un'analisi microbiologica. In caso di muffa, macchie rosa/arancioni o odore putrido, non tentare il recupero.</p>
+                </div>
+                <div id="starterNextAdvice" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <button type="button" onclick="openStarterFlow('care')" class="text-left rounded-2xl border border-slate-200 bg-white p-4 hover:border-amber-300"><span class="text-xs font-bold text-amber-800">PROSSIMO PASSO</span><strong class="block mt-1 text-sm text-slate-900">Come mantenerlo e rinfrescarlo</strong><span class="block mt-1 text-xs text-slate-600">Scopri come alimentarlo in base alla frequenza con cui panifichi.</span></button>
+                    <button type="button" onclick="openStarterFlow('create')" class="text-left rounded-2xl border border-slate-200 bg-white p-4 hover:border-amber-300"><span class="text-xs font-bold text-slate-500">IN ALTERNATIVA</span><strong class="block mt-1 text-sm text-slate-900">Riparti da zero</strong><span class="block mt-1 text-xs text-slate-600">Apri il percorso guidato di creazione.</span></button>
+                </div>
+                <button type="button" onclick="showStarterHome()" class="text-sm font-bold text-slate-500 hover:text-slate-900"><i class="ph-bold ph-arrow-left mr-1"></i>Torna alla sezione lievito madre</button>
+            </div>
+
+            <!-- Creazione da zero: una fase alla volta -->
+            <div id="starterCreateFlow" hidden class="rounded-3xl bg-white border border-slate-200 shadow-sm overflow-hidden">
+                <div class="p-4 sm:p-6 border-b border-slate-100">
+                    <button type="button" onclick="showStarterHome()" class="text-xs font-bold text-slate-500 hover:text-slate-900"><i class="ph-bold ph-arrow-left mr-1"></i>Torna indietro</button>
+                    <div class="flex items-center justify-between mt-4 gap-3"><div><p class="text-[10px] uppercase tracking-wider font-extrabold text-amber-700">Creazione da zero</p><h3 class="text-xl font-extrabold text-slate-900 mt-1">Costruiamo il tuo lievito</h3></div><span id="starterCreateCount" class="text-xs font-bold text-slate-500">1 di 4</span></div>
+                    <div class="mt-3 h-1.5 rounded-full bg-slate-100 overflow-hidden"><div id="starterCreateProgress" class="h-full rounded-full bg-amber-500 transition-all" style="width:25%"></div></div>
+                </div>
+                <div class="p-4 sm:p-7 max-w-2xl mx-auto">
+                    <div id="starterCreateStage" class="min-h-[230px]"></div>
+                    <div class="flex items-center justify-between gap-3 mt-7">
+                        <button id="starterCreateBack" type="button" onclick="moveStarterCreate(-1)" class="px-4 py-3 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100 disabled:opacity-30" disabled>Indietro</button>
+                        <button id="starterCreateNext" type="button" onclick="moveStarterCreate(1)" class="px-6 py-3 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-sm font-extrabold">Avanti</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gestione quotidiana -->
+            <div id="starterCareFlow" hidden class="space-y-4">
+                <div class="rounded-3xl bg-white border border-slate-200 p-5 sm:p-7 shadow-sm">
+                    <button type="button" onclick="showStarterHome()" class="text-xs font-bold text-slate-500 hover:text-slate-900"><i class="ph-bold ph-arrow-left mr-1"></i>Torna alla sezione lievito madre</button>
+                    <p class="mt-4 text-[10px] uppercase tracking-wider font-extrabold text-amber-700">Mantenimento</p>
+                    <h3 class="text-xl font-extrabold text-slate-900 mt-1">La routine giusta dipende da quanto panifichi</h3>
+                    <p class="text-sm text-slate-600 mt-2 leading-relaxed">Non esiste un intervallo valido per tutti: temperatura, forza del lievito e rapporto del rinfresco cambiano i tempi. Usa il picco come riferimento, non soltanto il calendario.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <article class="rounded-2xl bg-white border border-slate-200 p-5"><div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-800 flex items-center justify-center"><i class="ph-fill ph-sun text-xl"></i></div><h4 class="font-extrabold text-slate-900 mt-3">Panifichi spesso</h4><p class="text-sm text-slate-600 mt-1 leading-relaxed">Tienilo a temperatura ambiente e rinfrescalo quando raggiunge il picco o poco prima che inizi a cedere. Se arriva al picco molto prima del rinfresco successivo, anticipa l'alimentazione.</p></article>
+                    <article class="rounded-2xl bg-white border border-slate-200 p-5"><div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-800 flex items-center justify-center"><i class="ph-fill ph-snowflake text-xl"></i></div><h4 class="font-extrabold text-slate-900 mt-3">Panifichi circa una volta a settimana</h4><p class="text-sm text-slate-600 mt-1 leading-relaxed">Dopo il rinfresco, lascialo avviare a temperatura ambiente e poi conservalo in frigorifero. Come punto di partenza, rinfrescalo settimanalmente. Prima di usarlo, riportalo in attività con 1–2 rinfreschi, verificando che riprenda una crescita regolare.</p></article>
+                </div>
+                <div class="rounded-2xl bg-amber-50 border border-amber-200 p-5">
+                    <p class="text-[10px] uppercase tracking-wider font-extrabold text-amber-800">Esempio pratico di rinfresco 1:2:2</p>
+                    <div class="mt-2 grid grid-cols-3 gap-2 text-center"><div class="rounded-xl bg-white p-3"><strong class="block text-xl text-slate-900">20 g</strong><span class="text-xs text-slate-500">lievito</span></div><div class="rounded-xl bg-white p-3"><strong class="block text-xl text-slate-900">40 g</strong><span class="text-xs text-slate-500">acqua</span></div><div class="rounded-xl bg-white p-3"><strong class="block text-xl text-slate-900">40 g</strong><span class="text-xs text-slate-500">farina</span></div></div>
+                    <p class="mt-3 text-sm text-slate-700 leading-relaxed">Sciogli il lievito nell'acqua, incorpora la farina, trasferisci in un barattolo pulito e segna il livello. Lascialo fermentare e osserva quanto impiega a raggiungere il massimo sviluppo. Questo rapporto è un esempio pratico, non garantisce un tempo preciso.</p>
+                </div>
+                <div class="rounded-2xl border border-rose-200 bg-rose-50 p-5"><h4 class="font-extrabold text-rose-900">Quando non recuperarlo</h4><p class="mt-1 text-sm text-rose-900 leading-relaxed">Se compare muffa pelosa, colorazione rosa/arancione o un odore putrido, elimina tutto il lievito. Non basta togliere la parte visibile e non assaggiarlo. Lava accuratamente il contenitore e riparti da un nuovo impasto.</p></div>
+            </div>
+        </section>
+
     </main>
 
     <!-- Modalità guidata: una sola fase alla volta, gerarchia visiva semplificata -->
@@ -2246,12 +2222,92 @@
             showToast(I18N[currentLang].toastCleared);
         }
 
+        function setMainTab(tab) {
+            const showStarter = tab === 'starter';
+            const doughPanel = document.getElementById('doughModePanel');
+            const starterPanel = document.getElementById('starterCareSection');
+            const doughTab = document.getElementById('tabDough');
+            const starterTab = document.getElementById('tabStarter');
+            if (!doughPanel || !starterPanel || !doughTab || !starterTab) return;
+
+            doughPanel.classList.toggle('hidden', showStarter);
+            starterPanel.hidden = !showStarter;
+            doughTab.setAttribute('aria-selected', String(!showStarter));
+            starterTab.setAttribute('aria-selected', String(showStarter));
+
+            const active = 'rounded-xl px-3 py-3 text-sm font-extrabold transition bg-white text-amber-800 shadow-sm';
+            const inactive = 'rounded-xl px-3 py-3 text-sm font-extrabold transition text-slate-600 hover:bg-white/70';
+            doughTab.className = showStarter ? inactive : active;
+            starterTab.className = showStarter ? active : inactive;
+        }
+
+        const starterCheckQuestions = [
+            { id:'starterContamination', title:'Prima di tutto: ci sono segnali anomali?', help:'Osserva il lievito e annusalo senza assaggiarlo.', options:[['no','No: niente muffa, macchie rosa/arancioni o odore putrido'],['yes','Sì: noto almeno uno di questi segnali']] },
+            { id:'starterRise', title:'Quanto cresce dopo il rinfresco?', help:'Confronta il livello iniziale con quello raggiunto nel barattolo.', options:[['none','Quasi per niente'],['some','Cresce, ma meno del doppio'],['double','Raddoppia'],['more','Più che raddoppia']] },
+            { id:'starterPeak', title:'A che punto è adesso?', help:'La superficie e il livello aiutano a capire se sta ancora crescendo o ha già superato il massimo.', options:[['rising','È ancora in crescita, la superficie è bombata'],['peak','È al massimo, la superficie si sta appiattendo'],['fallen','Si è abbassato dopo essere cresciuto'],['unknown','Non riesco a capirlo']] },
+            { id:'starterSmell', title:'Che profumo senti?', help:'Un lievito sano ha in genere un profumo pulito e acidulo.', options:[['pleasant','Pulito, acidulo, lattico, fruttato o simile allo yogurt'],['alcohol','Molto alcolico, pungente o simile all’acetone'],['bad','Putrido o marcio'],['none','Quasi nessun odore']] },
+            { id:'starterConsistency', title:'La crescita si ripete nel tempo?', help:'Pensa agli ultimi rinfreschi fatti in condizioni simili.', options:[['0','Non lo so o non è ancora successo'],['1','È successo una volta'],['2','È successo per due rinfreschi consecutivi'],['3','È successo per tre o più rinfreschi consecutivi']] }
+        ];
+        let starterCheckIndex = 0;
+        let starterCheckAnswers = {};
+        let starterCreateIndex = 0;
+
+        const starterCreateStages = [
+            {eyebrow:'Giorno 1 · Preparazione',title:'Mescola farina e acqua',body:'Inizia con un lievito madre liquido al 100% di idratazione: acqua e farina in pari peso.',amounts:[['50 g','farina integrale di segale o frumento'],['50 g','acqua potabile']],detail:'Mescola fino a non lasciare parti asciutte. Usa un barattolo pulito e capiente, pulisci le pareti e segna il livello con un elastico. Copri appoggiando il coperchio senza chiuderlo ermeticamente. Lascialo in un ambiente stabile, idealmente intorno a 24–26°C, per circa 24 ore.',tip:'Non aggiungere lievito di birra, zucchero o frutta. Nei primi giorni possono comparire attività e odori variabili: non significa ancora che il lievito sia maturo.'},
+            {eyebrow:'Giorni 2–3 · Prime alimentazioni',title:'Nutri una piccola parte del composto',body:'Conserva una quantità gestibile e aggiungi acqua e farina fresche.',amounts:[['50 g','composto da conservare'],['50 g','acqua'],['50 g','farina']],detail:'Elimina il resto, mescola il composto conservato con l’acqua e incorpora la farina. Pulisci le pareti, segna il nuovo livello e copri senza sigillare. Come punto di partenza attendi circa 24 ore prima del rinfresco successivo.',tip:'Se cresce molto rapidamente e poi collassa ben prima delle 24 ore, anticipa il rinfresco. Non aumentare automaticamente la frequenza solo perché compare una crescita improvvisa nei primissimi giorni.'},
+            {eyebrow:'Dal giorno 4 · Osservazione',title:'Segui il ritmo, non il calendario',body:'Continua con lo stesso rinfresco e osserva quanto tempo impiega a crescere.',amounts:[['50 g','lievito da conservare'],['50 g','acqua'],['50 g','farina']],detail:'Ripeti il rinfresco. Se resta lento, continua indicativamente ogni 24 ore. Quando raggiunge il picco e collassa molto prima del rinfresco successivo, passa a intervalli più brevi, anche circa 12 ore, osservando sempre la risposta.',tip:'Può esserci una fase di apparente inattività dopo una prima crescita vivace. È possibile durante l’avvio: non significa che sia pronto e non serve forzarlo.'},
+            {eyebrow:'Verifica di maturità · Prima di usarlo',title:'Cerca una forza che si ripete',body:'Il lievito non è pronto perché ha raggiunto un certo giorno: deve dimostrare stabilità.',amounts:[['2–3 cicli','consecutivi e regolari'],['circa 6–8 ore','per raddoppiare, come riferimento'],['24–26°C','ambiente stabile per la verifica']],detail:'Con un rinfresco 1:1:1 (stesso peso di lievito, acqua e farina), osserva se raddoppia in modo prevedibile, sviluppa bolle diffuse e mantiene un profumo pulito. Cerca almeno 2–3 cicli con comportamento simile prima di affidargli un impasto.',tip:'Possono servire 10–14 giorni o anche più. Temperatura, farina e condizioni ambientali cambiano molto i tempi. Se non è regolare, continua i rinfreschi e rimanda la panificazione.'}
+        ];
+
+        function hideStarterPanels() {
+            ['starterHome','starterCheckFlow','starterCheckResult','starterCreateFlow','starterCareFlow'].forEach(id => {
+                const el = document.getElementById(id); if (el) el.hidden = true;
+            });
+        }
+        function showStarterHome() { hideStarterPanels(); document.getElementById('starterHome').hidden = false; }
+        function openStarterFlow(which) {
+            hideStarterPanels();
+            if (which === 'create') { starterCreateIndex = 0; renderStarterCreate(); document.getElementById('starterCreateFlow').hidden = false; }
+            else if (which === 'existing') { starterCheckIndex = 0; starterCheckAnswers = {}; renderStarterCheck(); document.getElementById('starterCheckFlow').hidden = false; }
+            else if (which === 'care') { document.getElementById('starterCareFlow').hidden = false; }
+            const section = document.getElementById('starterCareSection'); if (section) section.scrollIntoView({behavior:'smooth',block:'start'});
+        }
+        function renderStarterCheck() {
+            const q = starterCheckQuestions[starterCheckIndex];
+            document.getElementById('starterCheckCount').textContent = `${starterCheckIndex+1} di ${starterCheckQuestions.length}`;
+            document.getElementById('starterCheckProgress').style.width = `${(starterCheckIndex+1)/starterCheckQuestions.length*100}%`;
+            document.getElementById('starterCheckQuestion').innerHTML = `<p class="text-[10px] uppercase tracking-wider font-extrabold text-emerald-700">Osservazione ${starterCheckIndex+1}</p><h4 class="mt-2 text-xl sm:text-2xl font-extrabold text-slate-900">${q.title}</h4><p class="mt-2 text-sm text-slate-600">${q.help}</p><div class="mt-5 space-y-2">${q.options.map(([value,label])=>`<button type="button" onclick="chooseStarterAnswer('${q.id}','${value}')" class="w-full text-left rounded-xl border p-4 text-sm font-semibold transition ${starterCheckAnswers[q.id]===value?'border-emerald-500 bg-emerald-50 text-emerald-950 ring-1 ring-emerald-300':'border-slate-200 bg-white text-slate-700 hover:border-emerald-300'}">${label}</button>`).join('')}</div>`;
+            document.getElementById('starterCheckBack').disabled = starterCheckIndex===0;
+            const next=document.getElementById('starterCheckNext'); next.disabled = !starterCheckAnswers[q.id]; next.textContent = starterCheckIndex===starterCheckQuestions.length-1 ? 'Mostra il risultato' : 'Continua';
+        }
+        function chooseStarterAnswer(id,value) { starterCheckAnswers[id]=value; renderStarterCheck(); }
+        function moveStarterCheck(direction) {
+            if (direction<0) starterCheckIndex=Math.max(0,starterCheckIndex-1);
+            else { if (!starterCheckAnswers[starterCheckQuestions[starterCheckIndex].id]) return; if (starterCheckIndex<starterCheckQuestions.length-1) starterCheckIndex++; else { starterCheckQuestions.forEach(q=>{const el=document.getElementById(q.id); if(el) el.value=starterCheckAnswers[q.id];}); hideStarterPanels(); document.getElementById('starterCheckResult').hidden=false; assessStarter(); return; } }
+            renderStarterCheck();
+        }
+        function renderStarterCreate() {
+            const s=starterCreateStages[starterCreateIndex];
+            document.getElementById('starterCreateCount').textContent=`${starterCreateIndex+1} di ${starterCreateStages.length}`;
+            document.getElementById('starterCreateProgress').style.width=`${(starterCreateIndex+1)/starterCreateStages.length*100}%`;
+            document.getElementById('starterCreateStage').innerHTML=`<p class="text-[10px] uppercase tracking-wider font-extrabold text-amber-700">${s.eyebrow}</p><h4 class="mt-2 text-xl sm:text-2xl font-extrabold text-slate-900">${s.title}</h4><p class="mt-2 text-sm text-slate-600">${s.body}</p><div class="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-5">${s.amounts.map(([n,l])=>`<div class="rounded-xl bg-amber-50 border border-amber-100 p-3"><strong class="block text-lg text-amber-950">${n}</strong><span class="text-xs text-slate-600">${l}</span></div>`).join('')}</div><p class="mt-5 text-sm leading-relaxed text-slate-700">${s.detail}</p><div class="mt-4 rounded-xl bg-slate-50 border border-slate-200 p-3"><p class="text-xs font-extrabold text-slate-700"><i class="ph-fill ph-info mr-1"></i>Da ricordare</p><p class="mt-1 text-sm text-slate-600 leading-relaxed">${s.tip}</p></div>`;
+            document.getElementById('starterCreateBack').disabled=starterCreateIndex===0;
+            document.getElementById('starterCreateNext').textContent=starterCreateIndex===starterCreateStages.length-1?'Ho capito':'Avanti';
+        }
+        function moveStarterCreate(direction) {
+            if (direction<0) starterCreateIndex=Math.max(0,starterCreateIndex-1);
+            else if (starterCreateIndex<starterCreateStages.length-1) starterCreateIndex++;
+            else { showStarterHome(); return; }
+            renderStarterCreate();
+        }
+
         function assessStarter() {
-            const contamination = document.getElementById('starterContamination').value;
-            const rise = document.getElementById('starterRise').value;
-            const peak = document.getElementById('starterPeak').value;
-            const smell = document.getElementById('starterSmell').value;
-            const consistency = Number(document.getElementById('starterConsistency').value);
+            const answer = (id, fallback) => starterCheckAnswers[id] ?? document.getElementById(id)?.value ?? fallback;
+            const contamination = answer('starterContamination', 'no');
+            const rise = answer('starterRise', 'none');
+            const peak = answer('starterPeak', 'unknown');
+            const smell = answer('starterSmell', 'none');
+            const consistency = Number(answer('starterConsistency', '0'));
             const box = document.getElementById('starterAssessment');
             let title = '', body = '', style = 'border-amber-200 bg-amber-50 text-amber-950';
 
