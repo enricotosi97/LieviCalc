@@ -354,6 +354,155 @@
             </div>
         </section>
 
+        <!-- Gestione del lievito madre: valutazione, avvio e mantenimento -->
+        <section id="starterCareSection" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-5">
+            <div class="space-y-1">
+                <p class="text-[10px] font-extrabold uppercase tracking-wider text-amber-700">Guida al lievito madre</p>
+                <h2 class="text-lg font-extrabold text-slate-900">Conosci, crea e cura il tuo lievito madre</h2>
+                <p class="text-sm text-slate-600 leading-relaxed">Impara a riconoscere quando è in forma, come avviarlo da farina e acqua e come mantenerlo nel tempo. Le indicazioni si basano soprattutto su crescita, profumo e regolarità, non soltanto sull'orologio.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <div class="rounded-2xl border border-amber-200 bg-amber-50/50 p-4 space-y-3">
+                    <div>
+                        <h3 class="font-bold text-slate-900">1. Valuta il tuo lievito</h3>
+                        <p class="text-xs text-slate-600 mt-1">Compila le osservazioni dopo un rinfresco. Il risultato è un'indicazione pratica, non un'analisi microbiologica.</p>
+                    </div>
+                    <div>
+                        <label for="starterContamination" class="block text-xs font-semibold text-slate-700 mb-1">Vedi muffa, macchie rosa/arancioni o senti odore putrido?</label>
+                        <select id="starterContamination" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm">
+                            <option value="no">No, nessuno di questi segnali</option>
+                            <option value="yes">Sì, è presente almeno uno di questi segnali</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="starterRise" class="block text-xs font-semibold text-slate-700 mb-1">Quanto aumenta di volume dopo il rinfresco?</label>
+                        <select id="starterRise" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm">
+                            <option value="none">Quasi per niente</option>
+                            <option value="some">Aumenta, ma meno del doppio</option>
+                            <option value="double">Raddoppia</option>
+                            <option value="more">Più che raddoppia</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="starterPeak" class="block text-xs font-semibold text-slate-700 mb-1">Com'è la superficie in questo momento?</label>
+                        <select id="starterPeak" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm">
+                            <option value="rising">Convessa, sta ancora crescendo</option>
+                            <option value="peak">Alta, con superficie appena appiattita: è al picco</option>
+                            <option value="fallen">Si è abbassata: ha superato il picco</option>
+                            <option value="unknown">Non so riconoscerlo</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="starterSmell" class="block text-xs font-semibold text-slate-700 mb-1">Che odore ha?</label>
+                        <select id="starterSmell" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm">
+                            <option value="pleasant">Gradevolmente acidulo, lattico, fruttato o di yogurt</option>
+                            <option value="alcohol">Alcolico, pungente o simile all'acetone</option>
+                            <option value="bad">Sgradevole, marcio o putrido</option>
+                            <option value="none">Quasi nessun odore</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="starterConsistency" class="block text-xs font-semibold text-slate-700 mb-1">Quanti rinfreschi consecutivi hanno dato una crescita regolare?</label>
+                        <select id="starterConsistency" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm">
+                            <option value="0">Nessuno / non lo so</option>
+                            <option value="1">Uno</option>
+                            <option value="2">Due</option>
+                            <option value="3">Tre o più</option>
+                        </select>
+                    </div>
+                    <button type="button" onclick="assessStarter()" class="w-full px-4 py-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-extrabold">Valuta il lievito</button>
+                    <div id="starterAssessment" class="hidden rounded-xl border p-3 text-sm leading-relaxed" aria-live="polite"></div>
+                    <p class="text-[11px] leading-relaxed text-slate-500">Il test del galleggiamento non è decisivo: dipende anche da idratazione, bolle e manipolazione. Per capire se il lievito è pronto, osserva soprattutto se raddoppia in modo prevedibile dopo i rinfreschi e usalo vicino al picco.</p>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="rounded-2xl border border-slate-200 p-4 space-y-2">
+                        <h3 class="font-bold text-slate-900">Come riconoscere un lievito in forma</h3>
+                        <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1.5">
+                            <li>Aumenta chiaramente di volume e presenta bolle diffuse, anche lungo le pareti del contenitore.</li>
+                            <li>La consistenza è aerata e spugnosa, non separata in strati anomali.</li>
+                            <li>Il profumo è pulito: lattico, acidulo, fruttato o leggermente di yogurt.</li>
+                            <li>Dopo rinfreschi simili, ripete una crescita simile con tempi abbastanza regolari.</li>
+                            <li>Per panificare, in genere si usa al massimo della crescita o appena prima che inizi a sgonfiarsi.</li>
+                        </ul>
+                    </div>
+                    <div class="rounded-2xl border border-rose-200 bg-rose-50 p-4 space-y-1.5">
+                        <h3 class="font-bold text-rose-900">Quando non va recuperato</h3>
+                        <p class="text-sm text-rose-900 leading-relaxed">Se compare muffa pelosa, colorazione rosa/arancione o un odore putrido, elimina tutto il lievito: non basta togliere la parte visibile e non assaggiarlo. Lava accuratamente il contenitore e riparti da un nuovo impasto.</p>
+                    </div>
+                    <div class="rounded-2xl border border-slate-200 p-4 space-y-1.5">
+                        <h3 class="font-bold text-slate-900">Segnali che spesso indicano fame</h3>
+                        <p class="text-sm text-slate-700 leading-relaxed">Uno strato di liquido, odore alcolico o simile all'acetone, oppure un lievito collassato dopo molte ore possono indicare che ha consumato il nutrimento. Se non ci sono muffe, macchie anomale o odori putridi, fai uno o più rinfreschi regolari e valuta se recupera vigore.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-200 pt-5 space-y-4">
+                <div>
+                    <h3 class="text-lg font-extrabold text-slate-900">2. Crea il lievito madre da zero</h3>
+                    <p class="text-sm text-slate-600 mt-1">Metodo semplice con idratazione al 100%: stesso peso di farina e acqua. Servono un barattolo pulito, una bilancia, farina e acqua. Non aggiungere lievito di birra, zucchero o frutta.</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+                        <p class="text-xs font-bold uppercase tracking-wide text-amber-700">Occorrente</p>
+                        <ul class="list-disc pl-5 mt-2 text-sm text-slate-700 space-y-1">
+                            <li>50 g di farina integrale di segale o frumento per iniziare.</li>
+                            <li>50 g di acqua potabile a temperatura ambiente.</li>
+                            <li>Barattolo capiente e coperchio appoggiato, non chiuso ermeticamente.</li>
+                            <li>Ambiente tiepido e stabile, idealmente circa 24–26°C.</li>
+                        </ul>
+                    </div>
+                    <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+                        <p class="text-xs font-bold uppercase tracking-wide text-amber-700">Regola importante</p>
+                        <p class="text-sm text-slate-700 mt-2 leading-relaxed">Segna il livello del composto sul barattolo dopo ogni rinfresco. Così puoi vedere quanto cresce davvero. Usa sempre utensili puliti e non assaggiare mai l'impasto crudo: la farina non è un alimento pronto al consumo.</p>
+                    </div>
+                </div>
+                <div class="space-y-2">
+                    <details class="rounded-xl border border-slate-200 p-3" open>
+                        <summary class="font-bold text-sm text-slate-900 cursor-pointer">Giorno 1 — prepara il primo impasto</summary>
+                        <p class="text-sm text-slate-700 mt-2 leading-relaxed">Mescola 50 g di farina integrale con 50 g di acqua fino a non lasciare parti asciutte. Pulisci le pareti del barattolo, segna il livello, copri senza sigillare e lascia a 24–26°C per circa 24 ore.</p>
+                    </details>
+                    <details class="rounded-xl border border-slate-200 p-3">
+                        <summary class="font-bold text-sm text-slate-900 cursor-pointer">Giorni 2–3 — primi rinfreschi</summary>
+                        <p class="text-sm text-slate-700 mt-2 leading-relaxed">Tieni 50 g del composto e scarta il resto. Aggiungi 50 g di acqua e 50 g di farina, mescola bene e segna di nuovo il livello. Lascia riposare circa 24 ore. Se vedi una crescita molto rapida e poi il composto collassa ben prima delle 24 ore, anticipa il rinfresco successivo.</p>
+                    </details>
+                    <details class="rounded-xl border border-slate-200 p-3">
+                        <summary class="font-bold text-sm text-slate-900 cursor-pointer">Dal giorno 4 in poi — osserva e alimenta</summary>
+                        <p class="text-sm text-slate-700 mt-2 leading-relaxed">Ripeti il rinfresco mantenendo 50 g di lievito e aggiungendo 50 g di acqua + 50 g di farina. Continua ogni 24 ore finché il lievito è lento. Quando raggiunge il picco e collassa molto prima del rinfresco successivo, passa a rinfrescarlo ogni 12 ore. Nei primi giorni può gonfiarsi molto e poi fermarsi: è una fase possibile, non significa che sia già maturo.</p>
+                    </details>
+                    <details class="rounded-xl border border-slate-200 p-3">
+                        <summary class="font-bold text-sm text-slate-900 cursor-pointer">Quando è pronto per panificare?</summary>
+                        <p class="text-sm text-slate-700 mt-2 leading-relaxed">Non decidere in base al numero del giorno. Consideralo pronto quando, dopo rinfreschi regolari e a temperatura stabile, raddoppia in modo prevedibile in circa 6–8 ore con un rinfresco 1:1:1 (stesso peso di lievito, acqua e farina), mostra bolle diffuse e ha un profumo pulito. Cerca almeno 2–3 cicli consecutivi con comportamento simile. Possono servire 10–14 giorni o anche più: temperatura e farine cambiano molto i tempi.</p>
+                    </details>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-200 pt-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="space-y-2">
+                    <h3 class="font-bold text-slate-900">3. Mantienilo nel tempo</h3>
+                    <div class="rounded-xl border border-slate-200 p-3 space-y-1.5">
+                        <p class="text-sm font-bold text-amber-800">Se panifichi spesso</p>
+                        <p class="text-sm text-slate-700">Tienilo a temperatura ambiente e rinfrescalo quando raggiunge il picco o poco prima che collassi. In una cucina calda potrebbe richiedere rinfreschi più frequenti.</p>
+                    </div>
+                    <div class="rounded-xl border border-slate-200 p-3 space-y-1.5">
+                        <p class="text-sm font-bold text-amber-800">Se panifichi circa una volta a settimana</p>
+                        <p class="text-sm text-slate-700">Dopo il rinfresco, lascialo partire a temperatura ambiente e poi conservalo in frigorifero. Come punto di partenza, rinfrescalo ogni settimana. Prima di usarlo, riportalo a temperatura ambiente e fai 1–2 rinfreschi, finché torna a crescere con regolarità.</p>
+                    </div>
+                </div>
+                <div class="space-y-2">
+                    <h3 class="font-bold text-slate-900">4. Rinfresco semplice e recupero</h3>
+                    <div class="rounded-xl bg-amber-50 border border-amber-200 p-3">
+                        <p class="text-xs font-bold uppercase tracking-wide text-amber-800">Esempio pratico 1:2:2</p>
+                        <p class="text-sm text-slate-800 mt-1">20 g di lievito madre + 40 g di acqua + 40 g di farina.</p>
+                        <p class="text-xs text-slate-600 mt-1">Mescola acqua e lievito, poi incorpora la farina. Pulisci le pareti, segna il livello e lascia fermentare finché cresce. È un rapporto comodo per mantenere una piccola quantità; non è un tempo di maturazione garantito.</p>
+                    </div>
+                    <p class="text-sm text-slate-700 leading-relaxed">Se è sano ma debole dopo una lunga permanenza in frigo, ripeti il rinfresco 1:2:2 a temperatura ambiente per 2–3 cicli, regolando l'intervallo in base al picco. Se non riprende attività o compaiono segnali di contaminazione, non usarlo.</p>
+                </div>
+            </div>
+            <p class="text-[11px] text-slate-500 leading-relaxed">Nota: questa guida descrive un lievito madre liquido al 100% di idratazione. Una pasta madre solida o un lievito al 75% richiedono consistenze e gestione differenti. Non convertire le quantità senza ricalcolare l'acqua.</p>
+        </section>
+
         <!-- Saved Logs (Diario di Bordo) -->
         <section class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
             <div class="flex items-center justify-between">
@@ -1185,12 +1334,6 @@
                     const registration = await navigator.serviceWorker.register('./sw.js', {
                         updateViaCache: 'none'
                     });
-
-                    // Ask the browser to check sw.js on each app load.
-                    await registration.update();
-
-                    // When a new worker takes control, reload once so the
-                    // page and its assets come from the same app version.
                     let reloadingForWorkerUpdate = false;
                     navigator.serviceWorker.addEventListener('controllerchange', () => {
                         if (!reloadingForWorkerUpdate && navigator.serviceWorker.controller) {
@@ -1198,6 +1341,7 @@
                             window.location.reload();
                         }
                     });
+                    await registration.update();
                 } catch (error) {
                     console.warn('LieviCalc: aggiornamento Service Worker non riuscito.', error);
                 }
@@ -2100,6 +2244,43 @@
             localStorage.removeItem('lievicalc_logs');
             renderLogs();
             showToast(I18N[currentLang].toastCleared);
+        }
+
+        function assessStarter() {
+            const contamination = document.getElementById('starterContamination').value;
+            const rise = document.getElementById('starterRise').value;
+            const peak = document.getElementById('starterPeak').value;
+            const smell = document.getElementById('starterSmell').value;
+            const consistency = Number(document.getElementById('starterConsistency').value);
+            const box = document.getElementById('starterAssessment');
+            let title = '', body = '', style = 'border-amber-200 bg-amber-50 text-amber-950';
+
+            if (contamination === 'yes' || smell === 'bad') {
+                title = 'Non utilizzarlo: riparti da un nuovo lievito.';
+                body = 'Muffa, macchie rosa/arancioni o odore putrido sono segnali di contaminazione. Elimina tutto il contenuto, non recuperare la parte sottostante e lava accuratamente il contenitore.';
+                style = 'border-rose-300 bg-rose-50 text-rose-950';
+            } else if (peak === 'fallen' || smell === 'alcohol') {
+                title = 'Probabilmente è affamato o ha superato il picco.';
+                body = 'Se non ci sono muffe, macchie anomale o odori putridi, fai un rinfresco e osserva la ripresa. La prossima volta anticipa il rinfresco o aumenta il rapporto di alimentazione se raggiunge il picco troppo presto.';
+            } else if (rise === 'double' || rise === 'more') {
+                if (consistency >= 2 && smell === 'pleasant' && (peak === 'peak' || peak === 'rising')) {
+                    title = 'Buona attività: puoi usarlo vicino al picco.';
+                    body = 'La crescita è ripetibile e il profumo è pulito. Per l’impasto preleva il lievito al massimo sviluppo o appena prima che inizi a scendere. Continua a mantenere regolari i rinfreschi.';
+                    style = 'border-emerald-300 bg-emerald-50 text-emerald-950';
+                } else {
+                    title = 'È attivo, ma verifica ancora la regolarità.';
+                    body = 'Ha una buona spinta, ma un solo raddoppio non basta per confermare che sia stabile. Ripeti il rinfresco nelle stesse condizioni e osserva se ripete la crescita. Se è un lievito appena creato, non avere fretta.';
+                }
+            } else if (rise === 'some') {
+                title = 'È vivo, ma la spinta è ancora debole.';
+                body = 'Mantieni una temperatura stabile intorno a 24–26°C e continua con rinfreschi regolari. Segna il livello dopo ogni rinfresco. Non usarlo come unico agente lievitante finché non raddoppia in modo ripetibile.';
+            } else {
+                title = 'Attività insufficiente: continua a osservarlo.';
+                body = 'Controlla che l’ambiente non sia troppo freddo, usa acqua e farina fresche e ripeti il rinfresco. Nei primi giorni di un lievito nuovo può esserci una fase di apparente inattività. Se compaiono muffe, macchie rosa/arancioni o odore putrido, scartalo.';
+            }
+            box.className = 'rounded-xl border p-3 text-sm leading-relaxed ' + style;
+            box.innerHTML = '<strong class="block mb-1">' + title + '</strong>' + body;
+            box.classList.remove('hidden');
         }
     </script>
 </body>
