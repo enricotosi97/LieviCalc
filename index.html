@@ -1178,10 +1178,29 @@
             setLanguage(currentLang);
         });
 
-        // Register Service Worker for PWA
+        // Register and actively check for Service Worker updates.
         if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('./sw.js').catch(() => {});
+            window.addEventListener('load', async () => {
+                try {
+                    const registration = await navigator.serviceWorker.register('./sw.js', {
+                        updateViaCache: 'none'
+                    });
+
+                    // Ask the browser to check sw.js on each app load.
+                    await registration.update();
+
+                    // When a new worker takes control, reload once so the
+                    // page and its assets come from the same app version.
+                    let reloadingForWorkerUpdate = false;
+                    navigator.serviceWorker.addEventListener('controllerchange', () => {
+                        if (!reloadingForWorkerUpdate && navigator.serviceWorker.controller) {
+                            reloadingForWorkerUpdate = true;
+                            window.location.reload();
+                        }
+                    });
+                } catch (error) {
+                    console.warn('LieviCalc: aggiornamento Service Worker non riuscito.', error);
+                }
             });
         }
 
